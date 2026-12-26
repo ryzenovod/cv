@@ -12,17 +12,14 @@
   <link rel="icon" href="assets/eb.svg" type="image/svg+xml">
   <link rel="preload" href="assets/panorama.webp" as="image">
   <link rel="stylesheet" href="fonts.css">
-  <link rel="stylesheet" href="app.css?v=e6cabcdba21f">
+  <link rel="stylesheet" href="app.css?v=2be43c9fa1ae">
   <script defer src="assets/gsap.min.js"></script>
-  <script defer src="app.js?v=e6cabcdba21f"></script>
+  <script defer src="app.js?v=2be43c9fa1ae"></script>
 </head>
 <body>
   <a class="skip" href="#lis">Перейти к опыту</a>
   <header>
     <a class="brand" href="#home" aria-label="Егор Белоусов, в начало">ЕБ<span>.</span></a>
-    <button class="motion" aria-label="Приостановить анимацию" title="Приостановить анимацию">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg>
-    </button>
     <nav id="links" aria-label="Разделы">
       <a href="#lis">Лабораторные системы</a>
       <a href="#geo">Медгеоаналитика</a>
@@ -33,10 +30,10 @@
   </header>
   <div class="scenery" aria-hidden="true">
     <div class="panorama">
-      <img class="sky" src="assets/panorama.webp" alt="" fetchpriority="high">
-      <svg class="towers" viewBox="0 0 1672 941" preserveAspectRatio="none" aria-hidden="true">
- <path class="trainlight" d="M-200 725L1810 754" stroke="#fff4e8" stroke-width="3" stroke-dasharray="85 2000"/>
- </svg>
+      <div class="sky">
+        <img src="assets/panorama.webp" alt="" fetchpriority="high">
+        <div class="river"><i></i></div>
+      </div>
     </div>
     <div class="night"></div>
   </div>
@@ -53,101 +50,66 @@
   </nav>
   <main>
     <section id="home" aria-label="Знакомство">
-      <h1>Егор Белоусов</h1>
-      <div class="intro">
-        <p>Внедряю лабораторные системы<br>и разрабатываю сервисы для врачей.</p>
-        <a class="start" href="#lis">Смотреть проекты <span><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></span></a>
+      <div class="scene">
+        <h1><span>Егор Белоусов</span></h1>
+        <div class="intro">
+          <p>Внедряю лабораторные системы<br>и разрабатываю сервисы для врачей.</p>
+          <a class="start" href="#lis">Смотреть проекты <span><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></span></a>
+        </div>
       </div>
     </section>
     <section id="lis" aria-labelledby="lis-title">
-      <div class="story">
-        <div class="byline">InnovaSystem <span>Специалист по внедрению</span></div>
-        <h2 id="lis-title">От прибора <br>до врача</h2>
-        <p>Внедряю лабораторную информационную систему (ЛИС). Настраиваю передачу назначений из клиники на анализаторы и возврат результатов в карту пациента.</p>
-        <button class="action" data-open="cases">Примеры работ <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+      <div class="scene">
+        <div class="story">
+          <div class="byline">InnovaSystem <span>Специалист по внедрению</span></div>
+          <h2 id="lis-title">От прибора <br>до врача</h2>
+          <p>Внедряю лабораторную информационную систему (ЛИС). Настраиваю передачу назначений из клиники на анализаторы и возврат результатов в карту пациента.</p>
+          <button class="action" data-open="cases">Примеры работ <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+        </div>
+        <div class="steps"><a class="circle" href="#home" aria-label="Назад"><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a class="circle" href="#geo" aria-label="Дальше"><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
       </div>
-      <div class="steps"><a class="circle" href="#home" aria-label="Назад"><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a class="circle" href="#geo" aria-label="Дальше"><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
     </section>
     <section id="geo" aria-labelledby="geo-title">
-      <div class="story">
-        <div class="byline">Медгеоаналитика <span>Приморский край</span></div>
-        <h2 id="geo-title">Поддержка <br>врачебных <br>решений</h2>
-        <p>Разрабатываю систему для фтизиатров Приморья. Из сводки по району врач переходит к истории конкретного случая, проверяет связи и готовит заключение.</p>
-        <button class="action" data-open="demo">Открыть демо <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+      <div class="scene">
+        <div class="story">
+          <div class="byline">Медгеоаналитика <span>Приморский край</span></div>
+          <h2 id="geo-title">Поддержка <br>врачебных <br>решений</h2>
+          <p>Разрабатываю систему для фтизиатров Приморья. Из сводки по району врач переходит к истории конкретного случая, проверяет связи и готовит заключение.</p>
+          <button class="action" data-open="demo">Открыть демо <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+        </div>
+        <div class="steps"><a class="circle" href="#lis" aria-label="Назад"><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a class="circle" href="#study" aria-label="Дальше"><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
       </div>
-      <div class="steps"><a class="circle" href="#lis" aria-label="Назад"><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a class="circle" href="#study" aria-label="Дальше"><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
     </section>
     <section id="study" aria-labelledby="study-title">
-      <div class="story">
-        <div class="byline">Магистратура <span>Москва</span></div>
-        <h2 id="study-title">Высшая школа <br>экономики</h2>
-        <p>На программе «Управление и экономика здравоохранения» изучаю, как устроена работа клиник и как финансируется медицинская помощь.</p>
-        <button class="action" data-open="bio">Вузы и квалификации <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+      <div class="scene">
+        <div class="story">
+          <div class="byline">Магистратура <span>Москва</span></div>
+          <h2 id="study-title">Высшая школа <br>экономики</h2>
+          <p>На программе «Управление и экономика здравоохранения» изучаю, как устроена работа клиник и как финансируется медицинская помощь.</p>
+          <button class="action" data-open="bio">Вузы и квалификации <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+        </div>
+        <div class="steps"><a class="circle" href="#geo" aria-label="Назад"><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a class="circle" href="#contact" aria-label="Дальше"><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
       </div>
-      <div class="steps"><a class="circle" href="#geo" aria-label="Назад"><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a class="circle" href="#contact" aria-label="Дальше"><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
     </section>
     <section id="contact" aria-labelledby="contact-title">
-      <div class="reach">
-        <h2 id="contact-title">Егор Белоусов</h2>
-        <p>Москва<br>Открыт к удалённой работе и гибридному графику.</p>
-        <a class="action" href="https://t.me/ryzenovod" target="_blank" rel="noopener noreferrer"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.7 3.8 2.8 10.7q-2.2.9 0 1.6l4.6 1.4 10.9-6.9q.9-.5.3.2l-8.8 8-.4 4.7q.5.1 1-.4l2.4-2.4 4.9 3.6q1.5.9 1.9-.9l3-14.4q.4-2.3-1.9-1.4Z"/></svg> Написать в Телеграм</a>
-        <div class="extras">
-          <a href="mailto:belousov-carp@mail.ru">belousov-carp@mail.ru</a>
-          <a href="https://github.com/ryzenovod" target="_blank" rel="noopener noreferrer">GitHub <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+      <div class="scene">
+        <div class="reach">
+          <h2 id="contact-title">Егор Белоусов</h2>
+          <p>Москва<br>Открыт к удалённой работе и гибридному графику.</p>
+          <a class="action" href="https://t.me/ryzenovod" target="_blank" rel="noopener noreferrer"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.7 3.8 2.8 10.7q-2.2.9 0 1.6l4.6 1.4 10.9-6.9q.9-.5.3.2l-8.8 8-.4 4.7q.5.1 1-.4l2.4-2.4 4.9 3.6q1.5.9 1.9-.9l3-14.4q.4-2.3-1.9-1.4Z"/></svg> Написать в Телеграм</a>
+          <div class="extras">
+            <a href="mailto:belousov-carp@mail.ru">belousov-carp@mail.ru</a>
+            <a href="https://github.com/ryzenovod" target="_blank" rel="noopener noreferrer">GitHub <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+          </div>
         </div>
+        <a class="back" href="#home">В начало <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
       </div>
-      <a class="back" href="#home">В начало <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
     </section>
   </main>
   <div id="scroll-progress" aria-hidden="true">
     <span class="scroll-train">
-      <svg class="scroll-train-cars" width="100%" height="28" role="presentation">
-        <defs>
-          <clipPath id="scroll-train-car-body">
-            <rect x="1" y="2" width="59" height="20" rx="3.5"/>
-          </clipPath>
-          <pattern id="scroll-train-car" width="64" height="28" patternUnits="userSpaceOnUse">
-            <rect x="1" y="2" width="59" height="20" rx="3.5" fill="#C9CCCE" stroke="#fff" stroke-opacity=".42" stroke-width=".6"/>
-            <g class="scroll-train-livery" fill="none" stroke="#315BA8" stroke-width="1" opacity=".9" clip-path="url(#scroll-train-car-body)">
-              <circle cx="30.5" cy="10.5" r="16"/>
-              <circle cx="30.5" cy="10.5" r="12"/>
-              <circle cx="30.5" cy="10.5" r="8"/>
-            </g>
-            <path d="M1 16h59v6H5a4 4 0 0 1-4-4v-2Z" fill="#EF3124"/>
-            <g fill="#1B1E20">
-              <rect x="6" y="5" width="13" height="8" rx="1.4"/>
-              <rect x="24" y="5" width="13" height="8" rx="1.4"/>
-              <rect x="42" y="5" width="13" height="8" rx="1.4"/>
-            </g>
-            <path d="M21.5 3v13M39.5 3v13" stroke="#8A8E91" stroke-width=".8"/>
-            <g fill="#111">
-              <circle cx="14" cy="23.5" r="2.8"/>
-              <circle cx="47" cy="23.5" r="2.8"/>
-            </g>
-          </pattern>
-        </defs>
-        <rect width="100%" height="28" fill="url(#scroll-train-car)"/>
-      </svg>
-      <svg class="scroll-train-cab" viewBox="0 0 64 28" role="presentation">
-        <defs>
-          <clipPath id="scroll-train-cab-shape">
-            <path d="M4 2.3h35c13.8 0 23.7 6.4 24.6 15.2.3 2.4-1.7 4.2-4.1 4.2H4c-2.1 0-3.7-1.7-3.7-3.8V6.1C.3 4 1.9 2.3 4 2.3Z"/>
-          </clipPath>
-        </defs>
-        <path d="M4 2.3h35c13.8 0 23.7 6.4 24.6 15.2.3 2.4-1.7 4.2-4.1 4.2H4c-2.1 0-3.7-1.7-3.7-3.8V6.1C.3 4 1.9 2.3 4 2.3Z" fill="#C9CCCE" stroke="#fff" stroke-opacity=".42" stroke-width=".6"/>
-        <rect x="0" y="16" width="64" height="6" fill="#EF3124" clip-path="url(#scroll-train-cab-shape)"/>
-        <g fill="#1B1E20">
-          <rect x="5" y="5" width="13" height="8" rx="1.4"/>
-          <rect x="21" y="5" width="13" height="8" rx="1.4"/>
-          <path d="M38 5h4.5c7.3 0 12.8 3.1 15.7 8H38V5Z"/>
-        </g>
-        <path d="M36 3v13" stroke="#8A8E91" stroke-width=".8"/>
-        <g fill="#111">
-          <circle cx="12" cy="23.5" r="2.8"/>
-          <circle cx="47" cy="23.5" r="2.8"/>
-        </g>
-        <circle cx="59.5" cy="17" r="1.5" fill="#FFF1C4"/>
-      </svg>
+      <span class="scroll-train-cars"></span>
+      <span class="scroll-train-cab"></span>
     </span>
   </div>
   <dialog id="cases" aria-label="Примеры работ">

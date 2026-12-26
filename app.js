@@ -12,10 +12,9 @@ const atlas = $('.atlas');
 const district = $('.district');
 const night = $('.night');
 const menu = $('.menu');
-const motion = $('.motion');
-let frame, active = -1, paused = reduced.matches;
-let stops = [], ambient, intro, model, travel, maxScroll;
-
+const scenes = all('.scene');
+let frame, active = -1;
+let stops = [], model, travel, maxScroll, pinned;
 const clamp = x => Math.max(0, Math.min(1, x));
 const smooth = x => clamp(x) ** 2 * (3 - 2 * clamp(x));
 
@@ -34,27 +33,19 @@ document.addEventListener('keydown', e => {
   }
 });
 
-function startMotion() {
-  ambient=gsap.timeline({paused:true});
-  ambient.to('.trainlight',{strokeDashoffset:-2085,repeat:-1,duration:5.7,ease:'none'},0);
-  ambient.to('.spark',{strokeDashoffset:-1904,repeat:-1,duration:6.4,ease:'none'},0);
-  if (!paused && !document.hidden) ambient.play();
-}
-
-function setPaused(value){
-  paused=value;
-  document.documentElement.classList.toggle('paused',value);
-  const title = value ? 'Продолжить анимацию' : 'Приостановить анимацию';
-  motion.setAttribute('aria-label',title);
-  motion.title=title;
-  motion.querySelector('path').setAttribute('d',value ? 'M6 4v16l14-8z' : 'M6 4h4v16H6zm8 0h4v16h-4z');
-  ambient?.paused(value);
-  if (value) intro?.progress(1);
+const position={y:window.scrollY};
+let journey;
+function endJourney(){
+  if(!journey)return;
+  journey.kill();
+  journey=null;
   requestDraw();
 }
-motion.onclick=()=>setPaused(!paused);
-document.addEventListener('visibilitychange',()=>ambient?.paused(document.hidden || paused));
-reduced.addEventListener('change',()=>setPaused(reduced.matches));
+reduced.addEventListener('change',endJourney);
+reduced.addEventListener('change',requestDraw);
+window.addEventListener('wheel',endJourney,{passive:true});
+window.addEventListener('touchmove',endJourney,{passive:true});
+window.addEventListener('popstate',()=>{if(journey && location.hash!==journey.hash)endJourney()});
 
 function markStation(index) {
   if (index===active) return;
@@ -77,7 +68,12 @@ function layer(node,opacity){
 }
 function draw(){
   frame=null;
-  const y=window.scrollY;
+  if(journey)return;
+  position.y=Math.max(0,Math.min(maxScroll,window.scrollY));
+  render();
+}
+function render(){
+  const y=position.y;
   const segment=stops.findIndex(v=>y<v);
   const k=segment===-1?pages.length-2:Math.max(0,segment-1);
   const p=k+clamp((y-stops[k])/(stops[k+1]-stops[k]));
@@ -85,7 +81,7 @@ function draw(){
   markStation(index);
   const enter=smooth(p);
   const leave=smooth(p-3);
-  const moving=!paused && !reduced.matches;
+  const moving=!reduced.matches;
   layer(panorama,1-smooth((p-.16)/.69));
   layer(atlas,smooth((p-.10)/.78)*(1-smooth(p-3)));
   layer(night,leave);
@@ -98,14 +94,18 @@ function draw(){
   district.style.transform='translate3d('+(-drift*1.1)+'%,'+((enter-1)*12+drift*1.6)+'%,0) scale('+(1+zoom)+')';
   // The head moves from the left edge to the right, with an unbroken train behind it.
   const progress=clamp(y/maxScroll);
-  train.style.transform='translate3d('+Math.round((progress-1)*travel)+'px,0,0)';
-  for(const [i,page] of pages.entries()){
-    const distance=Math.abs(p-i);
-    // Keep outgoing copy clear of the header while the city moves underneath.
-    const short=page.clientHeight>innerHeight+2;
-    const lift=!short && distance<1 ? (y-stops[i])*(i===0 ? .98 : .91) : 0;
-    page.style.setProperty('--lift',lift+'px');
-    page.style.opacity=1-smooth((distance-.04)/.43);
+  train.style.transform='translate3d('+((progress-1)*travel).toFixed(2)+'px,0,0)';
+  // Fixed scenes avoid counter-scrolling the foreground against Safari's native scrolling.
+  for(const [i,scene] of scenes.entries()){
+    const d=p-i;
+    if(Math.abs(d)>.6){
+      if(scene.style.visibility!=='hidden')layer(scene,0);
+      continue;
+    }
+    const alpha=1-smooth((Math.abs(d)-.08)/.51);
+    layer(scene,alpha);
+    const shift=moving && pinned ? -d*(i===0?32:76) : 0;
+    scene.style.transform='translate3d(0,'+shift+'px,0)';
   }
 }
 
@@ -114,26 +114,40 @@ function requestDraw() {
 }
 
 function measure(){
+  endJourney();
   stops=pages.map(node=>node.offsetTop);
   maxScroll=Math.max(1,document.documentElement.scrollHeight-innerHeight);
-  travel=rail.clientWidth-64;
-  $('#scroll-train-car').setAttribute('x',travel%64);
+  const nose=parseFloat(getComputedStyle(rail).getPropertyValue('--nose'));
+  travel=rail.clientWidth-nose;
+  pinned=getComputedStyle(scenes[0]).position==='fixed';
+  if(pinned)stops[stops.length-1]=maxScroll;
   draw();
 }
 window.addEventListener('scroll',requestDraw,{passive:true});
 let resizeTimer;
 window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(measure,125)});
-window.addEventListener('pageshow',requestDraw);
-startMotion();
+window.addEventListener('pageshow',measure);
 document.fonts.ready.then(measure);
 measure();
-setPaused(paused);
-if (!paused && window.scrollY < 2 && !location.hash){
-  intro=gsap.timeline({defaults:{duration:1,ease:'power3.out'}})
-    .from('h1',{opacity:0,duration:1.2})
-    .from('.intro', {opacity:0},.17);
+// Let normal anchors update the URL and the scroll offset. For deliberate
+// station changes, paint each animation frame independently of scroll events.
+function follow(index){
+  if(index<0 || reduced.matches || !pinned)return;
+  const distance=Math.abs(stops[index]-position.y)/stops[1];
+  if(distance<.01)return;
+  endJourney();
+  journey=gsap.to(position,{
+    y:stops[index],duration:.60+Math.min(distance,4)*.105,ease:'power2.inOut',
+    onUpdate:render,
+    onComplete(){journey=null;requestDraw()}
+  });
+  journey.hash='#'+pages[index].id;
 }
-
+document.addEventListener('click',e=>{
+  if(e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey)return;
+  const link=e.target.closest('a[href^="#"]');
+  if(link)follow(pages.findIndex(page=>'#'+page.id===link.hash));
+});
 // A station is a normal in-page target. Choosing the current station a
 // second time opens its interactive exhibit instead of doing nothing.
 for(const pin of pins){
@@ -149,6 +163,7 @@ document.addEventListener('keydown', e=>{
   const next=active+(e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0);
   if(next!==active && pages[next]){
     e.preventDefault();
+    follow(next);
     pages[next].scrollIntoView();
   }
 });
@@ -177,7 +192,7 @@ function selectCase(button,animate=true) {
     const article=document.getElementById(item.getAttribute('aria-controls'));
     article.hidden=!open;
     if(!open)article.querySelectorAll('details').forEach(detail=>detail.open=false);
-    if(open && animate && !paused){
+    if(open && animate && !reduced.matches){
       gsap.fromTo(article,{opacity:0,y:9},{opacity:1,y:0,duration:.32,overwrite:true});
       if(article.id==='reports') gsap.fromTo('.measure i',{scaleX:0},{scaleX:1,duration:.6,ease:'power2.out',overwrite:true});
     }
@@ -193,6 +208,7 @@ for (const opener of all('[data-open]')){
   const dialog=document.getElementById(opener.dataset.open);
   opener.onclick=()=>{
     if(dialog.open) return;
+    endJourney();
     // Finish any ongoing snap before opening a full-screen detail.
     const station=opener.closest('section');
     window.scrollTo({top:station.offsetTop,behavior:'instant'});
@@ -208,7 +224,7 @@ for (const opener of all('[data-open]')){
     if(tab)setLocation(station.id+'/'+tab.getAttribute('aria-controls'));
     dialog.showModal();
     dialog.scrollTop=0;
-    if(!paused){
+    if(!reduced.matches){
       gsap.fromTo(dialog,{opacity:0},{opacity:1,duration:.3,overwrite:true});
       if(dialog.id==='cases')gsap.fromTo('.vial img',{y:46,rotation:10},{y:0,rotation:0,duration:1.15,ease:'power3.out',overwrite:true});
     }
