@@ -1,198 +1,281 @@
-(() => {
-  'use strict';
+'use strict';
 
-  const root = document.documentElement;
-  const storageKey = 'portfolio-lang';
-  const metadata = {
-    ru: {
-      title: 'Егор Белоусов — разработчик цифровых продуктов',
-      description: 'Егор Белоусов — разработчик цифровых продуктов, backend- и data-систем. Python, FastAPI, PostgreSQL, PostGIS, React, Docker и прикладной AI.'
-    },
-    en: {
-      title: 'Egor Belousov — digital product developer',
-      description: 'Egor Belousov develops digital products, backend services and data systems with Python, FastAPI, PostgreSQL, PostGIS, React, Docker and applied AI.'
+const $ = selector => document.querySelector(selector);
+const all = selector => Array.from(document.querySelectorAll(selector));
+const pages = all('main section');
+const pins = all('.pin');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const rail = $('#scroll-progress');
+const train = $('.scroll-train');
+const panorama = $('.panorama');
+const atlas = $('.atlas');
+const district = $('.district');
+const night = $('.night');
+const menu = $('.menu');
+const motion = $('.motion');
+let frame, active = -1, paused = reduced.matches;
+let stops = [], ambient, intro, model, travel, maxScroll;
+
+const clamp = x => Math.max(0, Math.min(1, x));
+const smooth = x => clamp(x) ** 2 * (3 - 2 * clamp(x));
+
+function setMenu(open) {
+  $('header').classList.toggle('open', open);
+  menu.setAttribute('aria-expanded', String(open));
+}
+menu.onclick = () => setMenu(menu.getAttribute('aria-expanded') !== 'true');
+document.addEventListener('click', e => {
+  if (!menu.contains(e.target)) setMenu(false);
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+    setMenu(false);
+    menu.focus();
+  }
+});
+
+function startMotion() {
+  ambient=gsap.timeline({paused:true});
+  ambient.to('.trainlight',{strokeDashoffset:-2085,repeat:-1,duration:5.7,ease:'none'},0);
+  ambient.to('.spark',{strokeDashoffset:-1904,repeat:-1,duration:6.4,ease:'none'},0);
+  if (!paused && !document.hidden) ambient.play();
+}
+
+function setPaused(value){
+  paused=value;
+  document.documentElement.classList.toggle('paused',value);
+  const title = value ? 'Продолжить анимацию' : 'Приостановить анимацию';
+  motion.setAttribute('aria-label',title);
+  motion.title=title;
+  motion.querySelector('path').setAttribute('d',value ? 'M6 4v16l14-8z' : 'M6 4h4v16H6zm8 0h4v16h-4z');
+  ambient?.paused(value);
+  if (value) intro?.progress(1);
+  requestDraw();
+}
+motion.onclick=()=>setPaused(!paused);
+document.addEventListener('visibilitychange',()=>ambient?.paused(document.hidden || paused));
+reduced.addEventListener('change',()=>setPaused(reduced.matches));
+
+function markStation(index) {
+  if (index===active) return;
+  active=index;
+  const id=pages[index].id;
+  document.body.dataset.page=id;
+  const inMap=index>=1 && index<=3;
+  document.body.classList.toggle('on-map',inMap);
+  atlas.inert=!inMap;
+  for (const a of all('header a, .pin')) {
+    if (a.hash==='#'+id) a.setAttribute('aria-current','location');
+    else a.removeAttribute('aria-current');
+  }
+  for(const [i,page] of pages.entries()) page.inert = i!==index;
+}
+
+function layer(node,opacity){
+  node.style.visibility=opacity>0?'visible':'hidden';
+  node.style.opacity=opacity;
+}
+function draw(){
+  frame=null;
+  const y=window.scrollY;
+  const segment=stops.findIndex(v=>y<v);
+  const k=segment===-1?pages.length-2:Math.max(0,segment-1);
+  const p=k+clamp((y-stops[k])/(stops[k+1]-stops[k]));
+  const index=Math.round(p);
+  markStation(index);
+  const enter=smooth(p);
+  const leave=smooth(p-3);
+  const moving=!paused && !reduced.matches;
+  layer(panorama,1-smooth((p-.16)/.69));
+  layer(atlas,smooth((p-.10)/.78)*(1-smooth(p-3)));
+  layer(night,leave);
+  atlas.style.setProperty('--labels',smooth((p-.46)/.34)*(1-smooth((p-3.1)/.4)));
+  // Align the rise over the river with the first station, then follow the moving train.
+  const pan=moving ? enter : 0;
+  panorama.style.transform='translate3d(0,'+ (pan*18)+'%,0) scale('+(1+pan*.25)+')';
+  const drift = moving ? (Math.min(3,Math.max(1,p))-2) : 0;
+  const zoom = moving ? (1-enter)*.35 + leave*.16 + Math.abs(drift)*.021 : 0;
+  district.style.transform='translate3d('+(-drift*1.1)+'%,'+((enter-1)*12+drift*1.6)+'%,0) scale('+(1+zoom)+')';
+  // The head moves from the left edge to the right, with an unbroken train behind it.
+  const progress=clamp(y/maxScroll);
+  train.style.transform='translate3d('+Math.round((progress-1)*travel)+'px,0,0)';
+  for(const [i,page] of pages.entries()){
+    const distance=Math.abs(p-i);
+    // Keep outgoing copy clear of the header while the city moves underneath.
+    const short=page.clientHeight>innerHeight+2;
+    const lift=!short && distance<1 ? (y-stops[i])*(i===0 ? .98 : .91) : 0;
+    page.style.setProperty('--lift',lift+'px');
+    page.style.opacity=1-smooth((distance-.04)/.43);
+  }
+}
+
+function requestDraw() {
+  if (!frame) frame=requestAnimationFrame(draw);
+}
+
+function measure(){
+  stops=pages.map(node=>node.offsetTop);
+  maxScroll=Math.max(1,document.documentElement.scrollHeight-innerHeight);
+  travel=rail.clientWidth-64;
+  $('#scroll-train-car').setAttribute('x',travel%64);
+  draw();
+}
+window.addEventListener('scroll',requestDraw,{passive:true});
+let resizeTimer;
+window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(measure,125)});
+window.addEventListener('pageshow',requestDraw);
+startMotion();
+document.fonts.ready.then(measure);
+measure();
+setPaused(paused);
+if (!paused && window.scrollY < 2 && !location.hash){
+  intro=gsap.timeline({defaults:{duration:1,ease:'power3.out'}})
+    .from('h1',{opacity:0,duration:1.2})
+    .from('.intro', {opacity:0},.17);
+}
+
+// A station is a normal in-page target. Choosing the current station a
+// second time opens its interactive exhibit instead of doing nothing.
+for(const pin of pins){
+  pin.addEventListener('click',e=>{
+    if(pin.getAttribute('aria-current')){
+      e.preventDefault();
+      pages[active].querySelector('[data-open]').click();
+    }
+  });
+}
+document.addEventListener('keydown', e=>{
+  if($('dialog[open]') || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  const next=active+(e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0);
+  if(next!==active && pages[next]){
+    e.preventDefault();
+    pages[next].scrollIntoView();
+  }
+});
+
+// A shared link can open a specific example. Switching tabs keeps the same history entry.
+function setLocation(id){
+  if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);
+}
+const views=all('.views button');
+function selectView(button){
+  for(const view of views){
+    const show=view===button;
+    view.setAttribute('aria-pressed',String(show));
+    document.getElementById(view.getAttribute('aria-controls')).hidden=!show;
+  }
+}
+views.forEach(button=>button.onclick=()=>{
+  selectView(button);
+  setLocation('geo/'+button.getAttribute('aria-controls'));
+});
+const topics=all('.cases-nav button');
+function selectCase(button,animate=true) {
+  topics.forEach(item=>{
+    const open=item===button;
+    item.setAttribute('aria-pressed',String(open));
+    const article=document.getElementById(item.getAttribute('aria-controls'));
+    article.hidden=!open;
+    if(!open)article.querySelectorAll('details').forEach(detail=>detail.open=false);
+    if(open && animate && !paused){
+      gsap.fromTo(article,{opacity:0,y:9},{opacity:1,y:0,duration:.32,overwrite:true});
+      if(article.id==='reports') gsap.fromTo('.measure i',{scaleX:0},{scaleX:1,duration:.6,ease:'power2.out',overwrite:true});
+    }
+  });
+}
+topics.forEach(btn=>btn.onclick=()=>{
+  selectCase(btn);
+  setLocation('lis/'+btn.getAttribute('aria-controls'));
+});
+
+let returnFocus;
+for (const opener of all('[data-open]')){
+  const dialog=document.getElementById(opener.dataset.open);
+  opener.onclick=()=>{
+    if(dialog.open) return;
+    // Finish any ongoing snap before opening a full-screen detail.
+    const station=opener.closest('section');
+    window.scrollTo({top:station.offsetTop,behavior:'instant'});
+    returnFocus=opener;
+    const tabs=dialog.id==='cases'?topics:dialog.id==='demo'?views:[];
+    const tab=tabs.find(el=>location.hash==='#'+station.id+'/'+el.getAttribute('aria-controls'))||tabs[0];
+    if(dialog.id==='cases') selectCase(tab,false);
+    if(dialog.id==='demo'){
+      selectView(tab);
+      const iframe=dialog.querySelector('iframe');
+      if(!iframe.hasAttribute('src')) iframe.src=iframe.dataset.src;
+    }
+    if(tab)setLocation(station.id+'/'+tab.getAttribute('aria-controls'));
+    dialog.showModal();
+    dialog.scrollTop=0;
+    if(!paused){
+      gsap.fromTo(dialog,{opacity:0},{opacity:1,duration:.3,overwrite:true});
+      if(dialog.id==='cases')gsap.fromTo('.vial img',{y:46,rotation:10},{y:0,rotation:0,duration:1.15,ease:'power3.out',overwrite:true});
     }
   };
-
-  root.classList.add('js');
-
-  function readLanguage() {
-    try {
-      return localStorage.getItem(storageKey) === 'en' ? 'en' : 'ru';
-    } catch {
-      return 'ru';
+  dialog.addEventListener('close',()=>{
+    if(dialog.id==='cases'){
+      releaseModel();
+      all('#cases details').forEach(el=>el.open=false);
     }
-  }
+    if(dialog.id==='demo') selectView(views[0]);
+    const station=opener.closest('section');
+    window.scrollTo({top:station.offsetTop,behavior:'instant'});
+    if(location.hash.startsWith('#'+station.id+'/'))setLocation(station.id);
+    returnFocus?.focus({preventScroll:true});
+  });
+}
 
-  function setMeta(selector, value) {
-    document.querySelector(selector)?.setAttribute('content', value);
-  }
+function openExample(){
+  const [id,example]=location.hash.slice(1).split('/');
+  const tabs=id==='lis'?topics:id==='geo'?views:[];
+  if(!tabs.some(el=>el.getAttribute('aria-controls')===example))return;
+  const station=document.getElementById(id);
+  window.scrollTo({top:station.offsetTop,behavior:'instant'});
+  draw();
+  station.querySelector('[data-open]').click();
+}
+window.addEventListener('pageshow',openExample);
 
-  function applyLanguage(value) {
-    const language = value === 'en' ? 'en' : 'ru';
-    const values = metadata[language];
-
-    root.lang = language;
-    root.dataset.lang = language;
-
-    try {
-      localStorage.setItem(storageKey, language);
-    } catch {
-      // Language switching does not depend on storage access.
-    }
-
-    document.querySelectorAll('[data-ru][data-en]').forEach((node) => {
-      node.textContent = node.dataset[language];
-    });
-
-    document.querySelectorAll('[data-alt-ru][data-alt-en]').forEach((image) => {
-      image.alt = image.dataset[`alt${language === 'ru' ? 'Ru' : 'En'}`];
-    });
-
-    document.querySelectorAll('.lang-switch button[data-lang]').forEach((button) => {
-      button.setAttribute('aria-pressed', String(button.dataset.lang === language));
-    });
-
-    document.title = values.title;
-    setMeta('meta[name="description"]', values.description);
-    setMeta('meta[property="og:title"]', values.title);
-    setMeta('meta[property="og:description"]', values.description);
-    setMeta('meta[property="og:locale"]', language === 'ru' ? 'ru_RU' : 'en_US');
-    setMeta('meta[name="twitter:title"]', values.title);
-    setMeta('meta[name="twitter:description"]', values.description);
-  }
-
-  function bindLanguageSwitch() {
-    document.querySelector('.lang-switch')?.addEventListener('click', (event) => {
-      const button = event.target.closest('button[data-lang]');
-      if (button) applyLanguage(button.dataset.lang);
-    });
-  }
-
-  function bindScrollProgress() {
-    const progress = document.getElementById('scroll-progress');
-    const contact = document.getElementById('contact');
-    const carPattern = document.getElementById('scroll-train-car');
-    if (!progress) return;
-
-    let frame = 0;
-    const update = () => {
-      const scrollable = root.scrollHeight - window.innerHeight;
-      const carStripWidth = Math.max(0, window.innerWidth - 65);
-      const scrollPadding = Number.parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
-      const contactTop = contact ? contact.getBoundingClientRect().top + window.scrollY - scrollPadding : scrollable;
-      const completionPoint = Math.min(scrollable, Math.max(1, contactTop));
-      const percentage = scrollable > 0 ? Math.min(100, Math.max(0, window.scrollY / completionPoint * 100)) : 0;
-      carPattern?.setAttribute('x', String(carStripWidth % 64));
-      progress.style.setProperty('--scroll-position', `${percentage}%`);
-      frame = 0;
-    };
-    const schedule = () => {
-      if (!frame) frame = window.requestAnimationFrame(update);
-    };
-
-    window.addEventListener('scroll', schedule, { passive: true });
-    window.addEventListener('resize', schedule);
-    window.addEventListener('load', schedule, { once: true });
-    update();
-  }
-
-  function bindReveal() {
-    const elements = [...document.querySelectorAll('.reveal')];
-    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      elements.forEach((element) => element.classList.add('visible'));
-      return;
-    }
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add('visible');
-        observer.unobserve(entry.target);
-      });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-
-    elements.forEach((element) => observer.observe(element));
-  }
-
-  function bindActiveNavigation() {
-    const links = [...document.querySelectorAll('.site-nav a[href^="#"]')];
-    const targets = links
-      .map((link) => document.querySelector(link.getAttribute('href')))
-      .filter(Boolean);
-
-    if (!links.length || !targets.length || !('IntersectionObserver' in window)) return;
-
-    const setActive = (id) => {
-      links.forEach((link) => {
-        if (link.getAttribute('href') === `#${id}`) link.setAttribute('aria-current', 'true');
-        else link.removeAttribute('aria-current');
-      });
-    };
-
-    const observer = new IntersectionObserver((entries) => {
-      const visible = entries
-        .filter((entry) => entry.isIntersecting)
-        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-      if (visible) setActive(visible.target.id);
-    }, { rootMargin: '-22% 0px -62% 0px', threshold: [0, 0.15, 0.4] });
-
-    targets.forEach((target) => observer.observe(target));
-  }
-
-  function bindProjectPreviews() {
-    const dialog = document.getElementById('project-dialog');
-    const dialogImage = document.getElementById('project-dialog-image');
-    const dialogTitle = document.getElementById('project-dialog-title');
-    const previews = [...document.querySelectorAll('.project-preview')];
-    if (!dialog || !dialogImage || !dialogTitle || !previews.length) return;
-
-    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-    const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
-
-    previews.forEach((preview) => {
-      const resetTilt = () => {
-        preview.style.setProperty('--tilt-x', '0deg');
-        preview.style.setProperty('--tilt-y', '0deg');
-        preview.style.setProperty('--spot-x', '50%');
-        preview.style.setProperty('--spot-y', '50%');
-      };
-
-      preview.addEventListener('pointermove', (event) => {
-        if (reducedMotion.matches || !finePointer.matches) return;
-        const rect = preview.getBoundingClientRect();
-        const x = Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width));
-        const y = Math.min(1, Math.max(0, (event.clientY - rect.top) / rect.height));
-        preview.style.setProperty('--tilt-x', `${(0.5 - y) * 5}deg`);
-        preview.style.setProperty('--tilt-y', `${(x - 0.5) * 6}deg`);
-        preview.style.setProperty('--spot-x', `${x * 100}%`);
-        preview.style.setProperty('--spot-y', `${y * 100}%`);
-      });
-      preview.addEventListener('pointerleave', resetTilt);
-      preview.addEventListener('blur', resetTilt);
-
-      preview.addEventListener('click', () => {
-        const image = preview.querySelector('img');
-        const language = root.dataset.lang === 'en' ? 'en' : 'ru';
-        if (!image) return;
-        dialogTitle.textContent = preview.dataset[`previewTitle${language === 'ru' ? 'Ru' : 'En'}`];
-        dialogImage.src = image.currentSrc || image.src;
-        dialogImage.alt = image.alt;
-        dialog.showModal();
-      });
-    });
-
-    dialog.querySelector('[data-dialog-close]')?.addEventListener('click', () => dialog.close());
-    dialog.addEventListener('click', (event) => {
-      if (event.target === dialog) dialog.close();
-    });
-  }
-
-  document.getElementById('year').textContent = String(new Date().getFullYear());
-  applyLanguage(readLanguage());
-  bindLanguageSwitch();
-  bindScrollProgress();
-  bindReveal();
-  bindActiveNavigation();
-  bindProjectPreviews();
-})();
+// Defer the full Three.js renderer until it is explicitly requested.
+const rotate=$('.rotate');
+const photo=$('.vial img');
+function releaseModel(){
+  model?.dispose();
+  model=null;
+  $('.vial canvas')?.remove();
+  photo.hidden=false;
+  rotate.querySelector('span').textContent='Вращать в 3D';
+  rotate.setAttribute('aria-pressed','false');
+}
+function loadRenderer(){
+  if(window.Specimen) return Promise.resolve();
+  return new Promise((resolve,reject)=>{
+    const script=document.createElement('script');
+    script.src='assets/specimen.js';
+    script.onload=resolve;
+    script.onerror=reject;
+    document.head.appendChild(script);
+  });
+}
+rotate.onclick=async()=>{
+  if(model){releaseModel();return}
+  rotate.disabled=true;
+  rotate.querySelector('span').textContent='Загрузка…';
+  try{
+    await loadRenderer();
+    if(!$('#cases').open)return;
+    const canvas=document.createElement('canvas');
+    canvas.tabIndex=0;
+    canvas.setAttribute('aria-label','Пробирка. Вращайте движением пальца, мышью или стрелками. Клавиша Home возвращает исходный ракурс.');
+    $('.vial').appendChild(canvas);
+    model=window.Specimen.createTube(canvas);
+    photo.hidden=true;
+    rotate.querySelector('span').textContent='Вернуть фото';
+    rotate.setAttribute('aria-pressed','true');
+    canvas.addEventListener('webglcontextlost',()=>releaseModel(),{once:true});
+  }catch{
+    releaseModel();
+    rotate.querySelector('span').textContent='3D недоступно';
+  }finally{rotate.disabled=false}
+};

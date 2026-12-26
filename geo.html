@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Поиск в радиусе во Владивостоке</title>
+  <meta name="description" content="Демонстрация поиска в радиусе на карте Владивостока.">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="geo.css">
+  <script defer src="assets/vladivostok.js"></script>
+  <script defer src="geo.js"></script>
+</head>
+<body>
+  <main>
+    <div class="map">
+      <canvas id="city" aria-hidden="true"></canvas>
+      <canvas id="selection" tabindex="0" role="application" aria-label="Демо, Владивосток. Перемещайте центр стрелками или укажите точку на карте. Плюс и минус меняют масштаб. Клавиша Home возвращает к исходной точке."></canvas>
+      <div class="legend">Владивосток</div>
+      <button id="reset" type="button" aria-label="Вернуть исходный вид карты и радиус" title="Вернуть исходный вид карты и радиус">
+        <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2" fill="currentColor"/>
+          <path d="M12 1v5m0 12v5M1 12h5m12 0h5"/>
+        </svg>
+      </button>
+      <button id="plus" aria-label="Приблизить" type="button">+</button>
+      <button id="minus" aria-label="Отдалить" type="button">−</button>
+      <button id="attribution" type="button" aria-label="Источники карты" aria-controls="sources" aria-expanded="true">i</button>
+      <div class="sources" id="sources">
+        <a href="https://openfreemap.org/" target="_blank" rel="noopener noreferrer">OpenFreeMap</a>
+        <a href="https://openmaptiles.org/" target="_blank" rel="noopener noreferrer">© OpenMapTiles</a>
+        <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap</a>
+      </div>
+    </div>
+    <section>
+      <fieldset>
+        <legend>Радиус поиска</legend>
+        <div class="choices">
+          <label><input type="radio" name="radius" value="250"><span>250 м</span></label>
+          <label><input type="radio" name="radius" value="500" checked><span>500 м</span></label>
+          <label><input type="radio" name="radius" value="750"><span>750 м</span></label>
+        </div>
+      </fieldset>
+      <div class="summary">
+        <div class="counts" role="status" aria-atomic="true">
+          <div><b id="cases"></b> <span id="caseLabel"></span></div>
+          <div><b id="addresses"></b> <span id="addressLabel"></span></div>
+        </div>
+        <label class="pairs"><input type="checkbox" id="pairs">Только случаи с двумя адресами в радиусе</label>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

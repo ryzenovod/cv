@@ -1,0 +1,80 @@
+/* Hallmark: custom / illustrative radius search */
+html,body{overflow-x:clip}
+:root {
+  color-scheme: dark;
+  --lime:#caff5d;
+  --ink:#091211;
+  --foreground:#f8f6f0;
+  --gray:#c1ceca;
+  --hair:#ffffff30;
+  --panel:#081715e3;
+  --gap:clamp(16px,3vw,34px);
+}
+*{box-sizing:border-box}
+body{margin:0;color:var(--foreground);background:var(--ink);font:500 15px/1.35 Manrope,Arial,sans-serif}
+main{height:100vh;height:100dvh;min-height:340px;display:grid;grid-template-rows:minmax(0,1fr) auto}
+.map{position:relative;overflow:hidden;isolation:isolate}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#selection{touch-action:none;cursor:crosshair;outline-offset:-3px}
+#selection:active{cursor:grabbing}
+.legend,button{position:absolute;display:flex;align-items:center;justify-content:center;line-height:1.35;padding:9px 14px;font-size:13px;font-weight:650;color:var(--foreground);background:var(--panel);border:1px solid var(--hair);border-radius:8px;pointer-events:none}
+.legend{left:var(--gap);top:20px}
+button{right:var(--gap);top:18px;width:44px;height:44px;padding:0;cursor:pointer;pointer-events:auto;color:var(--lime)}
+:focus-visible,.choices input:focus-visible+span{outline:2px solid var(--lime);outline-offset:3px}
+section{display:flex;align-items:center;gap:clamp(28px,6vw,80px);padding:clamp(17px,3.8vh,30px) var(--gap);border-top:1px solid var(--hair)}
+fieldset,legend,p{border:0;margin:0;padding:0;min-width:0}
+fieldset{flex:0 0 34%;max-width:350px}
+legend{font-weight:680;margin-bottom:10px}
+.choices{display:flex;gap:6px}
+label{position:relative;flex:1}
+.choices input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+label span{display:grid;place-items:center;min-height:44px;font-weight:740;white-space:nowrap;border:1px solid var(--hair);border-radius:7px}
+.choices input:checked+span{color:var(--ink);background:var(--lime);border-color:var(--lime)}
+.counts,.counts>div{display:flex;align-items:baseline}
+.counts{gap:clamp(18px,3vw,40px);font-size:clamp(14px,1.56vw,18px)}
+.counts>div{gap:.55em}
+b{font:600 clamp(26px,3.7vw,46px)/1 Unbounded,Arial,sans-serif;letter-spacing:-.055em;font-variant-numeric:tabular-nums}
+.counts>div:first-child b{color:var(--lime)}
+p{font-size:clamp(13px,1.38vw,16px);color:var(--gray);margin-top:11px;text-wrap:pretty}
+@media(max-width:680px){
+  section{flex-direction:column;align-items:stretch;gap:15px;padding-block:16px}
+  fieldset{flex:none;max-width:none}
+  legend{font-size:14px;margin-bottom:6px}
+  .counts{gap:20px}
+  .legend{font-size:12px;padding:7px 10px}
+  .legend{top:12px}
+  button{top:10px}
+  p{margin-top:7px}
+}
+@media(max-height:460px){
+  section{gap:10px;padding-block:10px}
+  p{font-size:12px}
+  .legend{top:8px}
+  button{top:6px}
+}
+@media(hover:hover){
+  input:hover+span,button:hover{border-color:var(--lime)}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none}}
+.legend{display:block;font-weight:760;font-size:16px}
+#plus,#minus{top:72px;font-size:24px}
+#minus{top:122px}
+button:disabled{background:var(--ink);color:var(--gray);border-color:transparent;cursor:default}
+.sources{position:absolute;right:44px;bottom:11px;flex-wrap:wrap;justify-content:center;max-width:calc(100% - 48px);background:var(--panel);padding:4px 8px;display:flex;gap:.55em;font-size:11px}
+.sources a{color:var(--foreground);text-decoration:none}
+.sources a:hover{text-decoration:underline}
+@media(max-width:680px){
+  .sources{font-size:10px}
+  .legend{font-size:14px}
+  #plus{top:62px}
+  #minus{top:112px}
+}
+[hidden]{display:none!important}
+#attribution{font:bold 17px Georgia,serif;width:32px;height:32px;top:auto;bottom:8px;right:8px;border-radius:50%;color:var(--foreground)}
+#attribution:before{content:'';position:absolute;inset:-6px}
+.pairs{display:flex;align-items:center;gap:8px;color:var(--gray);min-height:44px;cursor:pointer;font-size:clamp(13px,1.3vw,16px);margin-top:4px}
+.pairs input{width:18px;height:18px;margin:0;accent-color:var(--lime);flex:none}
+@media(max-width:680px){
+ .pairs{font-size:13px}
+ .sources{font-size:10px;bottom:6px;gap:2px 6px}
+}
