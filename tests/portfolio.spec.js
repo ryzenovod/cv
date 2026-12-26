@@ -57,6 +57,22 @@ test.describe('Портфолио @webkit-responsive', () => {
     });
   }
 
+  test('При наведении заливка остаётся только у текущей станции', async ({ page }) => {
+    await page.goto(portfolio + '#study');
+    for (const [current, next] of [['study', 'geo'], ['geo', 'lis'], ['lis', 'study']]) {
+      await atSection(page, current);
+      const selected = page.locator('.pin[aria-current] span');
+      const label = page.locator('.pin[href="#' + next + '"] span');
+      const fill = await selected.evaluate(el => getComputedStyle(el).backgroundColor);
+      await label.hover();
+      await expect(selected).toHaveCSS('background-color', fill);
+      await expect(label).not.toHaveCSS('background-color', fill);
+      await expect(label).toHaveCSS('border-top-color', fill);
+      await label.click();
+    }
+    await atSection(page, 'study');
+  });
+
   test('Станции, стрелки и контакты', async ({ page }) => {
     await page.goto(portfolio);
     await page.locator('#home .start').click();
