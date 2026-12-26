@@ -190,7 +190,8 @@ iframe{flex:1 0 480px;display:block;width:100%;border:1px solid var(--hair);bord
 #bio li span{font:700 16px var(--sans);color:var(--lime)}
 #bio h3{margin:.5em 0;font-size:clamp(20px,1.8vw,34px);letter-spacing:-.03em}
 @media (hover:hover){
- #links a:hover,.extras a:hover,.back:hover,.cases-nav button:hover{color:var(--lime)}
+ #links a:not([aria-current]):hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.32em}
+ .extras a:hover,.back:hover,.cases-nav button:hover{color:var(--lime)}
  .start:hover span{transform:translateY(6px)}
  .contacts:hover,.circle:hover,.rotate:hover,.close:hover,.action:hover,.reach .action:hover{background:var(--paper);color:var(--night)}
  .action:hover .arrow{transform:translateX(4px)}

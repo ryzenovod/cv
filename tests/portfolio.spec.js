@@ -73,6 +73,24 @@ test.describe('Портфолио @webkit-responsive', () => {
     await atSection(page, 'study');
   });
 
+  test('В верхнем меню наведение подчёркивает ссылку, сохраняя цвет за текущим разделом', async ({ page }) => {
+    await page.goto(portfolio + '#study');
+    const active = page.locator('#links a[aria-current]');
+    for (const [current, next] of [['study', 'geo'], ['geo', 'lis'], ['lis', 'study']]) {
+      await atSection(page, current);
+      await expect(active).toHaveAttribute('href', '#' + current);
+      const link = page.locator('#links a[href="#' + next + '"]');
+      const color = await active.evaluate(el => getComputedStyle(el).color);
+      await link.hover();
+      await expect(link).toHaveCSS('text-decoration-line', 'underline');
+      await expect(link).not.toHaveCSS('color', color);
+      await expect(active).toHaveCSS('color', color);
+      await link.click();
+      await expect(link).toHaveCSS('color', color);
+      await expect(link).toHaveCSS('text-decoration-line', 'none');
+    }
+  });
+
   test('Станции, стрелки и контакты', async ({ page }) => {
     await page.goto(portfolio);
     await page.locator('#home .start').click();
