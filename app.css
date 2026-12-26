@@ -194,7 +194,7 @@ iframe{flex:1 0 480px;display:block;width:100%;border:1px solid var(--hair);bord
  .start:hover span{transform:translateY(6px)}
  .contacts:hover,.circle:hover,.rotate:hover,.close:hover,.action:hover,.reach .action:hover{background:var(--paper);color:var(--night)}
  .action:hover .arrow{transform:translateX(4px)}
- .pin:hover span{background:var(--lime);color:var(--deep)}
+ .pin:not([aria-current]):hover span{border-color:var(--lime)}
  .contacts:hover .arrow{transform:rotate(0)}
 }
 @media(max-width:1050px){
