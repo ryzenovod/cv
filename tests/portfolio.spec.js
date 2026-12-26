@@ -23,7 +23,7 @@ test.describe('Портфолио @webkit-responsive', () => {
       await page.goto(portfolio);
       await page.evaluate(() => document.fonts.ready);
       await expect(page.locator('h1')).toHaveText('Егор Белоусов');
-      await expect(page.locator('.motion')).toBeHidden();
+      await expect(page.locator('.motion')).toHaveCount(0);
       await expect(page.locator('.scroll-train')).toBeVisible();
       await expect(page.locator('time, a[href*=".pdf" i]')).toHaveCount(0);
       await expect(page.locator('#home')).not.toContainText('3,24');
@@ -33,9 +33,10 @@ test.describe('Портфолио @webkit-responsive', () => {
         await atSection(page, id);
         const bounds=await page.evaluate(()=>{
           const cab=document.querySelector('.scroll-train-cab').getBoundingClientRect();
+          const nose=parseFloat(getComputedStyle(document.getElementById('scroll-progress')).getPropertyValue('--nose'));
           const progress=scrollY/(document.documentElement.scrollHeight-innerHeight);
           return {
-            error:Math.abs(cab.right-64-progress*(innerWidth-64)),
+            error:Math.abs(cab.right-nose-progress*(innerWidth-nose)),
             above:cab.bottom<=document.querySelector('header').getBoundingClientRect().top,
             gap:cab.left-document.querySelector('.scroll-train-cars').getBoundingClientRect().right
           };
@@ -176,19 +177,40 @@ test.describe('Портфолио @webkit-responsive', () => {
 
 test.describe('Движение @webkit-responsive', () => {
   test.use({ contextOptions: { reducedMotion: 'no-preference' } });
-  test('Пауза, прокрутка, открытия и возврат на текущую станцию', async ({page})=>{
+  test('На iPhone текст не уезжает вместе с прокруткой',async({page})=>{
+    await page.setViewportSize({width:430,height:739});
+    await page.goto(portfolio);
+    await page.evaluate(async()=>{
+      await document.fonts.ready;
+      document.documentElement.style.scrollSnapType='none';
+      document.querySelectorAll('.scroll-train-cab').forEach(el=>el.getAnimations().forEach(a=>a.finish()));
+    });
+    let last=0;
+    for(const fraction of [0,.12,.28,.46,.66,.85,1,1.25,1.55,1.8,2,2.4,2.9,3.2,3.7,4]){
+      const info=await page.evaluate(async f=>{
+        scrollTo({top:innerHeight*f,behavior:'instant'});
+        await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+        const current=document.querySelector('section:not([inert]) .scene');
+        return {top:current.getBoundingClientRect().top,position:getComputedStyle(current).position,
+                train:document.querySelector('.scroll-train-cab').getBoundingClientRect().right};
+      },fraction);
+      expect(info.position).toBe('fixed');
+      expect(Math.abs(info.top)).toBeLessThan(42);
+      expect(info.train).toBeGreaterThan(last);
+      last=info.train;
+    }
+  });
+  test('Анимация, прокрутка и возврат на текущую станцию', async ({page})=>{
     const errors=[];
     page.on('pageerror', e => errors.push(e.message));
     await page.goto(portfolio);
     await page.evaluate(()=>document.fonts.ready);
-    await page.locator('.motion').click();
-    await expect(page.locator('.motion')).toHaveAttribute('aria-label','Продолжить анимацию');
-    const locate=()=>page.locator('.trainlight').evaluate(el=>getComputedStyle(el).strokeDashoffset);
-    const before=await locate();
+    await expect(page.locator('.motion')).toHaveCount(0);
+    const beam=page.locator('.river i');
+    const before=await beam.evaluate(el=>el.getBoundingClientRect().x);
+    await expect.poll(()=>beam.evaluate(el=>el.getBoundingClientRect().x)).not.toBe(before);
     await page.mouse.wheel(0,540);
     await atSection(page,'lis');
-    expect(await locate()).toEqual(before);
-    await page.locator('.motion').click();
     await page.locator('.pin.lab').click();
     await expect(page.locator('#cases')).toBeVisible();
     await page.locator('#cases .close').click();

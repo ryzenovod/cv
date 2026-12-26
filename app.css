@@ -16,7 +16,7 @@
 }
 *{box-sizing:border-box}
 html,body{overflow-x:clip;margin:0;background:var(--night);color:var(--paper);font:500 16px/1.45 var(--sans);-webkit-font-smoothing:antialiased}
-html{scroll-snap-type:y mandatory;scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:var(--fog) var(--night)}
+html{scroll-snap-type:y mandatory;scrollbar-width:thin;scrollbar-color:var(--fog) var(--night)}
 html:has(dialog[open]){overflow:hidden;scroll-snap-type:none}
 h1,h2,h3,p,ol,li,form{margin:0;padding:0}
 h1,h2,h3{line-height:1.04;letter-spacing:-.05em;min-width:0;overflow-wrap:break-word;text-wrap:balance}
@@ -43,7 +43,7 @@ header a{min-height:44px}
 .menu{display:none}
 body.on-map{--accent:var(--lime)}
 /* The map and the distant skyline stay in one frame. */
-.scenery,.atlas,.panorama,.panorama>.sky,.towers,.night,.district,.city,.line,.district:after,.panorama:after{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.scenery,.atlas,.panorama,.sky,.sky>img,.night,.district,.city,.line,.district:after,.panorama:after{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .scenery,.atlas{position:fixed;overflow:clip;height:100lvh}
 .scenery{background:var(--night)}
 .night,.atlas{opacity:0;visibility:hidden}
@@ -63,9 +63,20 @@ body.on-map{--accent:var(--lime)}
 .map{left:48.2%;top:42.4%}
 .uni{left:54%;top:30%}
 main{position:relative;pointer-events:none}
-section>*{translate:0 var(--lift,0px)}
+.scene{position:fixed;inset:0;height:100svh;min-height:535px;pointer-events:none}
+section:not(:first-child) .scene{opacity:0;visibility:hidden}
+section:has(.scene){scroll-snap-stop:always}
+@media (max-aspect-ratio:1/1){
+ .scene{min-height:570px}
+}
+@media (orientation:landscape) and (max-height:534px),(max-height:569px) and (orientation:portrait){
+ .scene{position:relative;height:auto;min-height:inherit}
+}
+@media (scripting:none){
+ .scene,section:not(:first-child) .scene{position:absolute;height:100%;visibility:visible;opacity:1}
+}
 section{position:relative;height:100svh;min-height:535px;scroll-snap-align:start}
-main :is(a,button,.story,.intro,.reach){pointer-events:auto}
+section:not([inert]) :is(a,button,.story,.intro,.reach){pointer-events:auto}
 .intro{position:absolute;left:var(--edge);right:var(--edge);bottom:4.7%;display:flex;align-items:center;justify-content:space-between}
 h1{position:absolute;top:21%;width:100%;text-align:center;transform:translateY(-50%);font:600 min(5.1vw,7.8svh)/1.14 var(--heading);letter-spacing:-.055em}
 .intro p{font-size:clamp(18px,min(1.85vw,3.3svh),38px);font-weight:600;letter-spacing:-.028em;line-height:1.28}
@@ -81,9 +92,9 @@ h1{position:absolute;top:21%;width:100%;text-align:center;transform:translateY(-
 .story p{max-width:26em;font-size:clamp(16px,min(1.38vw,2.65svh),27px);line-height:1.47;margin:3.5svh 0 4.2svh}
 .action{white-space:nowrap;background:var(--lime);color:var(--deep);border-radius:64px;height:clamp(52px,4vw,84px);font-size:clamp(15px,1.15vw,24px);font-weight:700;letter-spacing:-.015em;gap:1.35em;padding:0 1.5em}
 .steps{position:absolute;bottom:7.7%;right:var(--edge);display:flex;gap:12px}
-.circle,.close,.motion{width:clamp(46px,3.8vw,64px);aspect-ratio:1;border:1px solid var(--fog);border-radius:50%;background:var(--smoke)}
+.circle,.close{width:clamp(46px,3.8vw,64px);aspect-ratio:1;border:1px solid var(--fog);border-radius:50%;background:var(--smoke)}
 .steps a:first-child{transform:rotate(180deg)}
-#contact{display:flex;align-items:center;padding:0 var(--edge)}
+#contact .scene{display:flex;align-items:center;padding:0 var(--edge)}
 .reach h2{font:600 min(5.1vw,8svh)/1.08 var(--heading)}
 .reach p{margin:4.5svh 0;font-size:clamp(18px,1.65vw,34px);line-height:1.5}
 .reach .action{background:var(--signal);color:var(--paper);gap:.8em}
@@ -93,15 +104,38 @@ h1{position:absolute;top:21%;width:100%;text-align:center;transform:translateY(-
 .extras svg{transform:rotate(-45deg)}
 .back{position:absolute;bottom:8%;right:var(--edge);background:var(--smoke);padding:.2em 1em;border-radius:64px}
 .back .arrow{transform:rotate(-90deg)}
-#scroll-progress{position:fixed;z-index:10;pointer-events:none;top:0;left:0;width:100%;height:28px;background:var(--night);overflow:hidden}
-#scroll-progress:after{content:'';position:absolute;bottom:1px;width:100%;background:var(--track);height:1px}
-.scroll-train{position:absolute;bottom:0;left:0;width:100%;height:28px;transform:translateX(calc(64px - 100%))}
-.scroll-train-cars,.scroll-train-cab{position:absolute;width:calc(100% - 64px);right:64px;bottom:0;height:28px}
-.scroll-train-cab{width:64px;right:0}
-.motion{width:42px;flex:none;margin-left:-2.3vw;color:var(--paper);background:transparent;border-color:var(--hair)}
-.motion svg{width:16px}
-
-html.paused *{animation-play-state:paused!important}
+#scroll-progress{
+ --car:164px;--nose:84px;position:fixed;z-index:10;pointer-events:none;top:0;left:0;width:100%;height:28px;overflow:hidden;
+ background:var(--night);contain:strict
+}
+#scroll-progress:after{content:'';position:absolute;bottom:0;left:0;width:100%;background:var(--track);height:1px}
+.scroll-train{position:absolute;bottom:1px;left:0;width:100%;height:27px;transform:translate3d(calc(var(--nose) - 100%),0,0);will-change:transform}
+.scroll-train-cars,.scroll-train-cab{position:absolute;inset:0 var(--car) 0 0;background:url(assets/metro-car.svg) right bottom / var(--car) 100% repeat-x}
+.scroll-train-cab{inset:0 0 0 auto;width:var(--car);background-image:url(assets/metro-head.svg);background-repeat:no-repeat}
+@media(max-width:700px){
+ #scroll-progress{--car:123px;--nose:63px;height:24px}
+ .scroll-train{height:21px}
+ header{top:24px}
+}
+.sky{overflow:hidden;transform-origin:50% 70%}
+.river{position:absolute;left:0;top:77%;width:100%;height:2px;transform:rotate(.82deg);transform-origin:left}
+.river i{display:block;width:11%;height:100%;background:linear-gradient(90deg,transparent 0%,#ff4232 56%,#fff5d8 95%,transparent);transform:translate3d(-105%,0,0)}
+@keyframes crossing{to{transform:translate3d(930%,0,0)}}
+@keyframes reveal-city{from{transform:scale(1.115)}to{transform:scale(1)}}
+@keyframes reveal-name{from{opacity:0;transform:translate3d(0,70%,0)}to{opacity:1;transform:none}}
+@keyframes reveal-copy{from{opacity:0;transform:translate3d(0,12px,0)}to{opacity:1;transform:none}}
+@keyframes arrive{from{transform:translate3d(calc(var(--nose)*-1),0,0)}to{transform:none}}
+@keyframes route-light{to{stroke-dashoffset:-1904}}
+@media(prefers-reduced-motion:no-preference){
+ .sky{animation:reveal-city 3.6s cubic-bezier(.16,.62,.2,1) both}
+ h1{overflow:hidden;padding:.15em 0}
+ h1 span{display:inline-block;animation:reveal-name .95s .08s cubic-bezier(.16,.75,.22,1) both}
+ .intro{animation:reveal-copy .8s .33s ease-out both}
+ .scroll-train-cab{animation:arrive 1.15s cubic-bezier(.21,.62,.22,1)}
+ .river i{animation:crossing 4.8s linear infinite}
+ .spark{animation:route-light 6s linear infinite}
+ body:not([data-page="home"]) .river i,body:not(.on-map) .spark,body:has(dialog[open]) .spark{animation-play-state:paused}
+}
 /* Detailed views */
 dialog{inset:0;max-width:none;max-height:none;width:100%;height:100dvh;color:var(--paper);background:var(--panel);border:none;padding:0;overscroll-behavior:contain}
 dialog::backdrop{background:var(--over)}
@@ -158,7 +192,7 @@ iframe{flex:1 0 480px;display:block;width:100%;border:1px solid var(--hair);bord
 @media (hover:hover){
  #links a:hover,.extras a:hover,.back:hover,.cases-nav button:hover{color:var(--lime)}
  .start:hover span{transform:translateY(6px)}
- .contacts:hover,.motion:hover,.circle:hover,.rotate:hover,.close:hover,.action:hover,.reach .action:hover{background:var(--paper);color:var(--night)}
+ .contacts:hover,.circle:hover,.rotate:hover,.close:hover,.action:hover,.reach .action:hover{background:var(--paper);color:var(--night)}
  .action:hover .arrow{transform:translateX(4px)}
  .pin:hover span{background:var(--lime);color:var(--deep)}
  .contacts:hover .arrow{transform:rotate(0)}
@@ -184,7 +218,6 @@ iframe{flex:1 0 480px;display:block;width:100%;border:1px solid var(--hair);bord
  .menu[aria-expanded=true] i:first-child{transform:translateY(4px) rotate(45deg)}
  .menu[aria-expanded=true] i:last-child{transform:translateY(-4px) rotate(-45deg)}
  .contacts{margin-left:auto}
- .motion{margin-left:-7px}
  #links{display:none;position:absolute;top:calc(100% - 4px);left:var(--edge);right:var(--edge);padding:16px 22px;background:var(--jade);border:1px solid var(--hair);border-radius:16px}
  header.open #links{display:grid;gap:0;justify-content:stretch}
  #links a{justify-content:flex-start;padding:12px 0;font-size:17px}
@@ -200,13 +233,12 @@ iframe{flex:1 0 480px;display:block;width:100%;border:1px solid var(--hair);bord
  .scenery,.atlas{height:100svh;min-height:690px}
  .panorama{width:168%;left:-34%;top:17%;height:67%}
  .panorama:after{background:var(--veil)}
- .sky,.towers{mask-image:linear-gradient(transparent,black 10%,black 79%,transparent 100%);-webkit-mask-image:linear-gradient(transparent,black 10%,black 79%,transparent 100%)}
+ .sky{mask-image:linear-gradient(transparent,black 10%,black 79%,transparent 100%);-webkit-mask-image:linear-gradient(transparent,black 10%,black 79%,transparent 100%)}
  .intro{bottom:4.7%;display:block}
  h1{font-size:min(9.2vw,6.2svh);top:25%}
  .intro p{max-width:30em;margin:0 0 2.5svh;line-height:1.35;font-size:clamp(15px,4.6vw,26px)}
  .start{width:100%;justify-content:space-between;border-top:1px solid var(--hair);padding-top:2svh;font-size:clamp(16px,4vw,20px)}
  .start span{width:clamp(44px,6svh,64px)}
- .motion{width:36px;margin-left:-8px}
  .district{top:8%;height:41%;width:150%;left:-8%}
  .district:after{background:var(--mobile-map)}
  .atlas{background:var(--deep)}
@@ -281,14 +313,16 @@ iframe{flex:1 0 480px;display:block;width:100%;border:1px solid var(--hair);bord
 }
 @media(orientation:landscape) and (max-height:534px){
  html{scroll-snap-type:y proximity}
- section{height:auto;min-height:100svh;padding:100px 0 70px}
+ section{height:auto;min-height:100svh}
+ section:not(#home,#contact) .scene{padding:100px 0 70px}
+ #home .scene,#contact .scene{min-height:100svh}
+ .scene{min-height:0}
  .story{position:relative;top:auto;transform:none;width:44%;left:53%}
  .story h2 br{display:none}
  .story h2,#study h2,#geo .story h2{font-size:28px}
  .byline{font-size:11px}
  .steps{bottom:23px}
  .circle{width:40px}
- .motion{display:none}
  .intro{bottom:2.5%}
  .contacts{height:42px}
  .intro p{font-size:13px;max-width:31em}
@@ -303,11 +337,10 @@ iframe{flex:1 0 480px;display:block;width:100%;border:1px solid var(--hair);bord
 @media(prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
  *{transition:none!important;animation:none!important}
- .motion{display:none}
 }
 @media(scripting:none){
  .scenery{position:absolute;height:100svh}
- .atlas,.motion,#scroll-progress,.menu,.story button{display:none}
+ .atlas,#scroll-progress,.menu,.story button{display:none}
  .story{left:var(--edge);width:82%;top:30%}
 }
 @media(min-aspect-ratio:1/1){
