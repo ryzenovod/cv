@@ -1,73 +1,104 @@
 <!doctype html>
-<html lang="ru" data-lang="ru">
+<html lang="ru">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#050505">
-  <meta name="description" content="Егор Белоусов — разработчик цифровых продуктов, backend- и data-систем. Python, FastAPI, PostgreSQL, PostGIS, React, Docker и прикладной AI.">
-  <meta name="author" content="Егор Белоусов">
-  <meta name="robots" content="index, follow, max-image-preview:large">
-
-  <title>Егор Белоусов — разработчик цифровых продуктов</title>
-  <link rel="canonical" href="https://ryzenovod.github.io/cv/">
-
-  <meta property="og:type" content="profile">
-  <meta property="og:site_name" content="Егор Белоусов — портфолио">
-  <meta property="og:title" content="Егор Белоусов — разработчик цифровых продуктов">
-  <meta property="og:description" content="Backend, данные, GIS, внутренние продукты и прикладной AI — от требований до работающей системы.">
-  <meta property="og:url" content="https://ryzenovod.github.io/cv/">
+  <meta name="theme-color" content="#090909">
+  <title>Егор Белоусов / Медицинские информационные системы</title>
+  <meta name="description" content="Внедряю лабораторные информационные системы и разрабатываю сервисы для врачей. Москва.">
+  <meta property="og:title" content="Егор Белоусов / Медицинские информационные системы">
+  <meta property="og:description" content="Поддержка лабораторий, интеграция с клиниками и медицинская геоаналитика.">
   <meta property="og:image" content="https://ryzenovod.github.io/cv/og.png">
-  <meta property="og:image:alt" content="Егор Белоусов — разработчик цифровых продуктов">
-  <meta property="og:locale" content="ru_RU">
-  <meta property="og:locale:alternate" content="en_US">
-
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Егор Белоусов — разработчик цифровых продуктов">
-  <meta name="twitter:description" content="Backend, data, GIS, internal products and applied AI.">
-  <meta name="twitter:image" content="https://ryzenovod.github.io/cv/og.png">
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "ProfilePage",
-    "url": "https://ryzenovod.github.io/cv/",
-    "name": "Егор Белоусов — портфолио",
-    "mainEntity": {
-      "@type": "Person",
-      "name": "Егор Белоусов",
-      "alternateName": "ryzenovod",
-      "jobTitle": "Software Developer",
-      "url": "https://ryzenovod.github.io/cv/",
-      "sameAs": [
-        "https://github.com/ryzenovod",
-        "https://t.me/ryzenovod",
-        "https://vk.com/ryzenovod"
-      ],
-      "knowsAbout": [
-        "Backend development",
-        "Python",
-        "FastAPI",
-        "PostgreSQL",
-        "PostGIS",
-        "React",
-        "Product development",
-        "Geospatial systems",
-        "Machine learning",
-        "AI agents"
-      ]
-    }
-  }
-  </script>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Unbounded:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/eb.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/panorama.webp" as="image">
+  <link rel="stylesheet" href="fonts.css">
   <link rel="stylesheet" href="app.css">
+  <script defer src="assets/gsap.min.js"></script>
   <script defer src="app.js"></script>
 </head>
-<body class="portfolio">
-  <a class="skip-link" href="#content" data-ru="К содержанию" data-en="Skip to content">К содержанию</a>
+<body>
+  <a class="skip" href="#lis">Перейти к опыту</a>
+  <header>
+    <a class="brand" href="#home" aria-label="Егор Белоусов, в начало">ЕБ<span>.</span></a>
+    <button class="motion" aria-label="Приостановить анимацию" title="Приостановить анимацию">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg>
+    </button>
+    <nav id="links" aria-label="Разделы">
+      <a href="#lis">Лабораторные системы</a>
+      <a href="#geo">Медгеоаналитика</a>
+      <a href="#study">Образование</a>
+    </nav>
+    <a class="contacts" href="#contact">Контакты <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    <button class="menu" aria-label="Меню" aria-expanded="false" aria-controls="links"><i></i><i></i></button>
+  </header>
+  <div class="scenery" aria-hidden="true">
+    <div class="panorama">
+      <img class="sky" src="assets/panorama.webp" alt="" fetchpriority="high">
+      <svg class="towers" viewBox="0 0 1672 941" preserveAspectRatio="none" aria-hidden="true">
+ <path class="trainlight" d="M-200 725L1810 754" stroke="#fff4e8" stroke-width="3" stroke-dasharray="85 2000"/>
+ </svg>
+    </div>
+    <div class="night"></div>
+  </div>
+  <nav class="atlas" aria-label="Станции маршрута">
+    <div class="district">
+      <img class="city" src="assets/atlas.webp" alt="">
+      <svg class="line" viewBox="0 0 1672 941" preserveAspectRatio="none" fill="none" aria-hidden="true">
+ <path class="spark" d="M-15 844 Q125 722 275 659 T580 559 C786 475 818 487 807 385 S948 265 1082 245 Q1201 237 1182 181 T1475 75 Q1698 52 1571 12" stroke="white" stroke-width="5" stroke-dasharray="34 1870" />
+</svg>
+      <a class="pin lab" href="#lis"><i></i><span>Лабораторные системы</span></a>
+      <a class="pin map" href="#geo"><i></i><span>Медгеоаналитика</span></a>
+      <a class="pin uni" href="#study"><i></i><span>Образование</span></a>
+    </div>
+  </nav>
+  <main>
+    <section id="home" aria-label="Знакомство">
+      <h1>Егор Белоусов</h1>
+      <div class="intro">
+        <p>Внедряю лабораторные системы<br>и разрабатываю сервисы для врачей.</p>
+        <a class="start" href="#lis">Смотреть проекты <span><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></span></a>
+      </div>
+    </section>
+    <section id="lis" aria-labelledby="lis-title">
+      <div class="story">
+        <div class="byline">InnovaSystem <span>Специалист по внедрению</span></div>
+        <h2 id="lis-title">От прибора <br>до врача</h2>
+        <p>Внедряю лабораторную информационную систему (ЛИС). Настраиваю передачу назначений из клиники на анализаторы и возврат результатов в карту пациента.</p>
+        <button class="action" data-open="cases">Примеры работ <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+      </div>
+      <div class="steps"><a class="circle" href="#home" aria-label="Назад"><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a class="circle" href="#geo" aria-label="Дальше"><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+    </section>
+    <section id="geo" aria-labelledby="geo-title">
+      <div class="story">
+        <div class="byline">Медгеоаналитика <span>Приморский край</span></div>
+        <h2 id="geo-title">Поддержка <br>врачебных <br>решений</h2>
+        <p>Разрабатываю систему для фтизиатров Приморья. Из сводки по району врач переходит к истории конкретного случая, проверяет связи и готовит заключение.</p>
+        <button class="action" data-open="demo">Открыть демо <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+      </div>
+      <div class="steps"><a class="circle" href="#lis" aria-label="Назад"><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a class="circle" href="#study" aria-label="Дальше"><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+    </section>
+    <section id="study" aria-labelledby="study-title">
+      <div class="story">
+        <div class="byline">Магистратура <span>Москва</span></div>
+        <h2 id="study-title">Высшая школа <br>экономики</h2>
+        <p>На программе «Управление и экономика здравоохранения» изучаю, как устроена работа клиник и как финансируется медицинская помощь.</p>
+        <button class="action" data-open="bio">Вузы и квалификации <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+      </div>
+      <div class="steps"><a class="circle" href="#geo" aria-label="Назад"><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a class="circle" href="#contact" aria-label="Дальше"><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+    </section>
+    <section id="contact" aria-labelledby="contact-title">
+      <div class="reach">
+        <h2 id="contact-title">Егор Белоусов</h2>
+        <p>Москва<br>Открыт к удалённой работе и гибридному графику.</p>
+        <a class="action" href="https://t.me/ryzenovod" target="_blank" rel="noopener noreferrer"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.7 3.8 2.8 10.7q-2.2.9 0 1.6l4.6 1.4 10.9-6.9q.9-.5.3.2l-8.8 8-.4 4.7q.5.1 1-.4l2.4-2.4 4.9 3.6q1.5.9 1.9-.9l3-14.4q.4-2.3-1.9-1.4Z"/></svg> Написать в Телеграм</a>
+        <div class="extras">
+          <a href="mailto:belousov-carp@mail.ru">belousov-carp@mail.ru</a>
+          <a href="https://github.com/ryzenovod" target="_blank" rel="noopener noreferrer">GitHub <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+        </div>
+      </div>
+      <a class="back" href="#home">В начало <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    </section>
+  </main>
   <div id="scroll-progress" aria-hidden="true">
     <span class="scroll-train">
       <svg class="scroll-train-cars" width="100%" height="28" role="presentation">
@@ -119,317 +150,97 @@
       </svg>
     </span>
   </div>
-  <div class="ambient-grid" aria-hidden="true"></div>
-
-  <header class="site-header">
-    <div class="shell header-inner">
-      <a class="brand" href="#top" aria-label="Егор Белоусов — в начало">
-        <span class="brand-mark" aria-hidden="true"></span>
-        <span>@ryzenovod</span>
-      </a>
-      <nav class="site-nav" aria-label="Навигация">
-        <a href="#projects" data-ru="Проекты" data-en="Projects">Проекты</a>
-        <a href="#experience" data-ru="Опыт" data-en="Experience">Опыт</a>
-        <a href="#skills" data-ru="Навыки" data-en="Skills">Навыки</a>
-        <a href="#achievements" data-ru="Достижения" data-en="Awards">Достижения</a>
-        <a href="#contact" data-ru="Контакты" data-en="Contact">Контакты</a>
-      </nav>
-      <div class="lang-switch" aria-label="Language">
-        <button type="button" data-lang="ru" aria-pressed="true">RU</button>
-        <span aria-hidden="true">/</span>
-        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+  <dialog id="cases" aria-label="Примеры работ">
+    <form method="dialog"><button class="close" aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button></form>
+    <div class="lab-body">
+      <div class="specimen">
+        <div class="vial"><svg class="orbit" aria-hidden="true" viewBox="0 0 740 740" fill="none">
+  <g transform="rotate(-32 370 370)">
+   <ellipse cx="370" cy="370" rx="400" ry="176" stroke="currentColor" opacity=".36"/>
+   <ellipse cx="370" cy="370" rx="413" ry="190" stroke="currentColor" stroke-dasharray="1 9" opacity=".54"/>
+   <circle cx="55" cy="262" r="4" fill="currentColor"/><circle cx="685" cy="478" r="4" fill="currentColor"/>
+  </g>
+ </svg><img src="assets/tube.webp" alt="Лабораторная пробирка" loading="lazy"></div>
+        <button class="rotate" aria-pressed="false"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.6" aria-hidden="true"><path d="M8 8 4 12l4 4M4 12h10M4 7a10 6 0 1 1-1 9"/></svg><span>Вращать в 3D</span></button>
       </div>
-    </div>
-  </header>
-
-  <main id="content">
-    <section class="hero" id="top">
-      <div class="shell hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow">
-            <span class="eyebrow-dot" aria-hidden="true"></span>
-            <span data-ru="Разработчик цифровых продуктов" data-en="Digital product developer">Разработчик цифровых продуктов</span>
-          </p>
-          <h1>
-            <span data-ru="Егор" data-en="Egor">Егор</span>
-            <span data-ru="Белоусов" data-en="Belousov">Белоусов</span>
-          </h1>
-          <p class="hero-role" data-ru="Backend · данные / GIS · продукт · прикладной AI" data-en="Backend · data / GIS · product · applied AI">Backend · данные / GIS · продукт · прикладной AI</p>
-          <p class="hero-lead" data-ru="Делаю цифровые продукты целиком: разбираю задачу, проектирую backend и данные, собираю интерфейс, разворачиваю и поддерживаю." data-en="I build digital products end to end: clarify the task, design the backend and data model, ship the interface, deploy and maintain the system.">Делаю цифровые продукты целиком: разбираю задачу, проектирую backend и данные, собираю интерфейс, разворачиваю и поддерживаю.</p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="#projects">
-              <span data-ru="Смотреть проекты" data-en="View projects">Смотреть проекты</span>
-              <span aria-hidden="true">↘</span>
-            </a>
-            <a class="button" href="https://github.com/ryzenovod" target="_blank" rel="noreferrer">
-              <span>GitHub</span>
-              <span aria-hidden="true">↗</span>
-            </a>
-          </div>
+      <div class="case-content">
+        <div class="byline">InnovaSystem <span>С октября 2026 года</span></div>
+        <div class="cases-nav" role="group" aria-label="Лабораторные задачи">
+          <button aria-pressed="true" aria-controls="transfer">Обмен</button>
+          <button aria-pressed="false" aria-controls="device">Приборы</button>
+          <button aria-pressed="false" aria-controls="inventory">Пробирки</button>
+          <button aria-pressed="false" aria-controls="reports">Бланки</button>
         </div>
-
-        <figure class="hero-image">
-          <img src="assets/hero-moscow.webp" alt="" aria-hidden="true" fetchpriority="high" decoding="async">
-          <figcaption><span>MOSCOW / 55.7558° N</span><span>37.6176° E</span></figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="section shell" id="projects">
-      <header class="section-heading reveal">
-        <span class="section-index">PROJECTS</span>
-        <div>
-          <h2 data-ru="Избранные проекты" data-en="Selected projects">Избранные проекты</h2>
-        </div>
-      </header>
-
-      <div class="projects">
-        <article class="project-card reveal">
-          <div class="project-copy">
-            <div class="project-meta">
-              <span>INTERNAL PRODUCT</span>
-              <span class="project-state" data-ru="РАБОЧИЙ MVP" data-en="LIVE MVP">РАБОЧИЙ MVP</span>
-            </div>
-            <h3 data-ru="МедГео Аналитика" data-en="MedGeo Analytics">МедГео Аналитика</h3>
-            <p data-ru="Внутренняя система загружает CSV/XLSX, проверяет и геокодирует адреса, показывает записи на карте и считает территориальные показатели." data-en="An internal system that imports CSV/XLSX, validates and geocodes addresses, maps records and calculates territorial metrics.">Внутренняя система загружает CSV/XLSX, проверяет и геокодирует адреса, показывает записи на карте и считает территориальные показатели.</p>
-            <ul class="project-points">
-              <li data-ru="Отвечаю за требования, архитектуру, backend, интерфейс, развёртывание и поддержку." data-en="I own requirements, architecture, backend, interface, deployment and support.">Отвечаю за требования, архитектуру, backend, интерфейс, развёртывание и поддержку.</li>
-              <li data-ru="В системе есть роли, аудит изменений, реестр, карта случаев и контроль качества адресов." data-en="The system includes roles, audit history, a registry, case mapping and address quality control.">В системе есть роли, аудит изменений, реестр, карта случаев и контроль качества адресов.</li>
-            </ul>
-            <div class="tags"><span>Python</span><span>FastAPI</span><span>React</span><span>PostgreSQL</span><span>PostGIS</span><span>Docker</span></div>
-          </div>
-          <figure class="project-media">
-            <button class="project-preview" type="button" data-preview-title-ru="МедГео Аналитика" data-preview-title-en="MedGeo Analytics">
-              <img src="assets/medgeo-dashboard.svg" alt="Интерфейс МедГео Аналитики" data-alt-ru="Интерфейс МедГео Аналитики" data-alt-en="MedGeo Analytics interface" loading="lazy" decoding="async">
-              <span class="preview-hint" data-ru="Развернуть превью ↗" data-en="Expand preview ↗">Развернуть превью ↗</span>
-            </button>
-          </figure>
-        </article>
-
-        <article class="project-card reveal">
-          <div class="project-copy">
-            <div class="project-meta">
-              <span>RESEARCH PROTOTYPE</span>
-              <span class="project-state">OPEN SOURCE</span>
-            </div>
-            <h3>OpenRisk</h3>
-            <p data-ru="Full-stack прототип для оценки и оптимизации кредитного риска: ML-скоринг, факторы решения, ожидаемые потери, ручная проверка и подбор портфеля." data-en="A full-stack credit-risk assessment and optimization prototype with ML scoring, decision factors, expected loss, manual review and portfolio selection.">Full-stack прототип для оценки и оптимизации кредитного риска: ML-скоринг, факторы решения, ожидаемые потери, ручная проверка и подбор портфеля.</p>
-            <ul class="project-points">
-              <li data-ru="Спроектировал API, модель данных, фоновые задачи, историю решений и интерфейс оператора." data-en="I designed the API, data model, background jobs, decision history and operator interface.">Спроектировал API, модель данных, фоновые задачи, историю решений и интерфейс оператора.</li>
-              <li data-ru="ML-модуль работает на синтетических данных в исследовательском прототипе." data-en="The ML module runs on synthetic data inside the research prototype.">ML-модуль работает на синтетических данных в исследовательском прототипе.</li>
-            </ul>
-            <div class="tags"><span>FastAPI</span><span>Next.js</span><span>TypeScript</span><span>scikit-learn</span><span>PostgreSQL</span><span>Docker</span></div>
-            <a class="project-link" href="https://github.com/ryzenovod/openrisk_legacy" target="_blank" rel="noreferrer">
-              <span data-ru="Открыть репозиторий" data-en="Open repository">Открыть репозиторий</span> ↗
-            </a>
-          </div>
-          <figure class="project-media">
-            <button class="project-preview" type="button" data-preview-title-ru="OpenRisk" data-preview-title-en="OpenRisk">
-              <img src="assets/openrisk-dashboard.svg" alt="Интерфейс OpenRisk" data-alt-ru="Интерфейс OpenRisk" data-alt-en="OpenRisk interface" loading="lazy" decoding="async">
-              <span class="preview-hint" data-ru="Развернуть превью ↗" data-en="Expand preview ↗">Развернуть превью ↗</span>
-            </button>
-          </figure>
-        </article>
-
-        <article class="project-card reveal">
-          <div class="project-copy">
-            <div class="project-meta">
-              <span>TEAM PROJECT</span>
-              <span class="project-state" data-ru="БАНГКОК 2025" data-en="BANGKOK 2025">БАНГКОК 2025</span>
-            </div>
-            <h3 data-ru="Анализ цифровых рисков" data-en="Digital risk analysis">Анализ цифровых рисков</h3>
-            <p data-ru="Командный проект для анализа цифровых рисков: система разбирает запрос, ищет источники, проверяет правила и собирает отчёт со ссылками." data-en="A team project for digital-risk analysis: the system parses a request, retrieves sources, checks rules and produces a linked report.">Командный проект для анализа цифровых рисков: система разбирает запрос, ищет источники, проверяет правила и собирает отчёт со ссылками.</p>
-            <ul class="project-points">
-              <li data-ru="Работал с Google ADK, FastAPI, RAG и развёртыванием в GCP." data-en="I worked with Google ADK, FastAPI, RAG and deployment to GCP.">Работал с Google ADK, FastAPI, RAG и развёртыванием в GCP.</li>
-              <li data-ru="Проект вышел в финал APRU Tech Policy Hackathon в Google Bangkok." data-en="The project reached the APRU Tech Policy Hackathon final at Google Bangkok.">Проект вышел в финал APRU Tech Policy Hackathon в Google Bangkok.</li>
-            </ul>
-            <div class="tags"><span>Google ADK</span><span>FastAPI</span><span>RAG</span><span>Agents</span><span>GCP</span></div>
-          </div>
-          <figure class="project-media">
-            <button class="project-preview" type="button" data-preview-title-ru="Анализ цифровых рисков" data-preview-title-en="Digital risk analysis">
-              <img src="assets/agent-flow.svg" alt="Рабочее пространство анализа цифровых рисков" data-alt-ru="Рабочее пространство анализа цифровых рисков" data-alt-en="Digital risk analysis workspace" loading="lazy" decoding="async">
-              <span class="preview-hint" data-ru="Развернуть превью ↗" data-en="Expand preview ↗">Развернуть превью ↗</span>
-            </button>
-          </figure>
-        </article>
-      </div>
-
-      <div class="side-projects reveal" aria-label="Другие проекты">
-        <article>
-          <span>DATA / PRODUCT</span>
-          <h3 data-ru="«Авито Лента»" data-en="Avito Feed">«Авито Лента»</h3>
-          <p data-ru="Командный кейс: 90 000 строк, 36 признаков, скоринг первых 1 000 авторов, сегментация и визуализации на Python." data-en="Team case: 90,000 rows, 36 features, first 1,000 authors scored, segmented and visualized in Python.">Командный кейс: 90 000 строк, 36 признаков, скоринг первых 1 000 авторов, сегментация и визуализации на Python.</p>
-        </article>
-        <article>
-          <span>FRONTEND / REALTIME</span>
-          <h3>VibeCode IDE</h3>
-          <p data-ru="Многоэкранный интерфейс браузерной IDE на React и TypeScript с моделью событий для прокторинга." data-en="A multi-screen browser IDE interface in React and TypeScript with a proctoring event model.">Многоэкранный интерфейс браузерной IDE на React и TypeScript с моделью событий для прокторинга.</p>
-          <a href="https://github.com/ryzenovod/vibecodeIDE" target="_blank" rel="noreferrer">GitHub ↗</a>
-        </article>
-        <article>
-          <span>PYTHON / SIMULATION</span>
-          <h3 data-ru="Симулятор экранирования" data-en="Shielding simulator">Симулятор экранирования</h3>
-          <p data-ru="Учебный Streamlit-инструмент: сценарии, сравнение кривых, редактирование коэффициентов и экспорт PNG/CSV/ZIP." data-en="An educational Streamlit tool with scenarios, curve comparison, coefficient editing and PNG/CSV/ZIP export.">Учебный Streamlit-инструмент: сценарии, сравнение кривых, редактирование коэффициентов и экспорт PNG/CSV/ZIP.</p>
-          <a href="https://github.com/ryzenovod/kurchatov_shielding_sim" target="_blank" rel="noreferrer">GitHub ↗</a>
-        </article>
-      </div>
-    </section>
-
-    <section class="section shell" id="experience">
-      <header class="section-heading reveal">
-        <span class="section-index">EXPERIENCE</span>
-        <div>
-          <h2 data-ru="Опыт" data-en="Experience">Опыт</h2>
-        </div>
-      </header>
-
-      <div class="experience-layout">
-        <div class="experience-list">
-          <article class="experience-item reveal">
-            <div class="experience-date">
-              <strong data-ru="С 2025" data-en="Since 2025">С 2025</strong>
-              <span data-ru="Remote · VDK" data-en="Remote · VDK">Remote · VDK</span>
-            </div>
-            <div class="experience-body">
-              <p class="role" data-ru="Программист" data-en="Software developer">Программист</p>
-              <h3 data-ru="Приморский детский краевой клинический фтизиопульмонологический центр" data-en="Primorsky Regional Pediatric Clinical Phthisiopulmonology Center">Приморский детский краевой клинический фтизиопульмонологический центр</h3>
-              <ul>
-                <li data-ru="Развиваю внутреннюю систему медицинской геоаналитики: импорт, контроль адресов, карта и показатели." data-en="Developing an internal healthcare geoanalytics system: imports, address control, mapping and metrics.">Развиваю внутреннюю систему медицинской геоаналитики: импорт, контроль адресов, карта и показатели.</li>
-                <li data-ru="Проектирую модель данных и API, пишу backend и интерфейс, настраиваю роли, аудит и развёртывание." data-en="Designing the data model and APIs, building backend and interface, configuring roles, audit and deployment.">Проектирую модель данных и API, пишу backend и интерфейс, настраиваю роли, аудит и развёртывание.</li>
-                <li data-ru="Собираю обратную связь врачей и руководителей и перевожу её в следующие итерации продукта." data-en="Turning feedback from clinicians and managers into product iterations.">Собираю обратную связь врачей и руководителей и перевожу её в следующие итерации продукта.</li>
-              </ul>
-            </div>
+        <div aria-live="polite">
+          <article id="transfer">
+            <h2>Передача<br>результатов</h2>
+            <p>Лаборатория завершила исследование, но в карте пациента результата не было. По журналу обмена нашёл пропущенную отправку и повторил её. Система клиники получила результат.</p>
+            <details><summary>Сверка с филиалами</summary><p>С помощью SQL сопоставил закрытые заказы московских филиалов с журналом запросов SOAP. С начала месяца до дня проверки других пропусков не нашёл.</p></details>
           </article>
-
-          <article class="experience-item reveal">
-            <div class="experience-date">
-              <strong>2024—2025</strong>
-              <span data-ru="Владивосток" data-en="Vladivostok">Владивосток</span>
-            </div>
-            <div class="experience-body">
-              <p class="role" data-ru="Стажёр сектора проектирования и разработки" data-en="Software development intern">Стажёр сектора проектирования и разработки</p>
-              <h3 data-ru="Дальневосточный федеральный университет" data-en="Far Eastern Federal University">Дальневосточный федеральный университет</h3>
-              <ul>
-                <li data-ru="Работал с прикладными решениями на C# и платформе «1С:Предприятие»." data-en="Worked with applied solutions in C# and 1C:Enterprise.">Работал с прикладными решениями на C# и платформе «1С:Предприятие».</li>
-                <li data-ru="Разбирал требования, отлаживал и тестировал изменения, готовил документацию информационных систем." data-en="Analyzed requirements, debugged and tested changes, and prepared information-system documentation.">Разбирал требования, отлаживал и тестировал изменения, готовил документацию информационных систем.</li>
-              </ul>
-            </div>
+          <article id="device" hidden>
+            <h2>Связь с<br>анализатором</h2>
+            <p>Разработал мост между WebSocket и TCP на C#. Он передаёт сообщения в обе стороны и работает как служба Windows. Для настройки и просмотра журнала сделал графический интерфейс.</p>
+            <details><summary>Протоколы и инструменты</summary>
+              <dl class="skills">
+                <dt>HL7 и ASTM</dt><dd>Разбор сообщений анализаторов</dd>
+                <dt>SQL Server</dt><dd>Поиск пробы и её результатов в базе ЛИС</dd>
+                <dt>Python</dt><dd>Подготовка и проверка шаблонов бланков</dd>
+              </dl>
+            </details>
+            <details><summary>Если пропала одна проба</summary><p>Сначала проверяю, обращён ли штрихкод к считывателю. Если прибор распознал пробу, сверяю её номер в журнале драйвера и в базе ЛИС.</p></details>
+            <details><summary>Если остановился весь поток</summary><p>В одной из лабораторий прибор продолжал выполнять исследования, а файлы с результатами копились в очереди. Перезапустил службу обмена и по номеру пробы убедился, что результат с этого анализатора поступил в ЛИС.</p></details>
+          </article>
+          <article id="inventory" hidden>
+            <h2>Учёт расходных<br>материалов</h2>
+            <p>Если при регистрации не указывали тип пробирки, отчёт пропускал образец. Добавил определение типа по номеру пробы.</p>
+            <p>Исключил из расчёта исследования, которые лаборатория передавала подрядчикам.</p>
+          </article>
+          <article id="reports" hidden>
+            <h2>Печать бланков</h2>
+            <p>Бланк с 49 результатами формировался больше двух минут. Оптимизировал запрос к базе ЛИС и повторил замер на том же бланке.</p>
+            <div class="measure"><span>До</span><strong>2 мин 19 с</strong><i></i>
+              <span>После</span><strong>3,24 с</strong><i></i></div>
+            <details><summary>Оптимизация запроса в SQL Server</summary><p>Заменил полный перебор таблицы поиском по индексу. На двух других бланках после исправления время формирования тоже составило меньше четырёх секунд.</p></details>
           </article>
         </div>
-
-        <aside class="education-card reveal">
-          <span>EDUCATION / 2022—2026</span>
-          <h3 data-ru="Прикладная информатика в&nbsp;управлении" data-en="Applied Informatics in Management">Прикладная информатика в&nbsp;управлении</h3>
-          <p data-ru="Бакалавр · ДВФУ · 09.03.03" data-en="Bachelor’s degree · FEFU · 09.03.03">Бакалавр · ДВФУ · 09.03.03</p>
-          <div class="education-grid">
-            <div><small data-ru="ДОП. ОБРАЗОВАНИЕ" data-en="CONTINUING EDUCATION">ДОП. ОБРАЗОВАНИЕ</small><span data-ru="«1С-разработчик»" data-en="1C Developer">«1С-разработчик»</span></div>
-            <div><small>C1</small><span data-ru="Английский · EF SET" data-en="English · EF SET">Английский · EF SET</span></div>
-            <div><small>AGENTS WEEK</small><span data-ru="Яндекс ШАД · LLM и агентные системы" data-en="Yandex SDA · LLM and agent systems">Яндекс ШАД · LLM и агентные системы</span></div>
-          </div>
-        </aside>
       </div>
-    </section>
-
-    <section class="section shell" id="skills">
-      <header class="section-heading reveal">
-        <span class="section-index">CAPABILITIES</span>
-        <div>
-          <h2 data-ru="Навыки" data-en="Skills">Навыки</h2>
-        </div>
-      </header>
-
-      <div class="skills-grid reveal">
-        <article class="skill-card skill-card-lead">
-          <span>BACKEND</span>
-          <h3>Python · FastAPI · REST</h3>
-          <p data-ru="API, авторизация, фоновые задачи, SSE, обработка файлов, интеграции и OpenAPI-контракты." data-en="APIs, authentication, background jobs, SSE, file processing, integrations and OpenAPI contracts.">API, авторизация, фоновые задачи, SSE, обработка файлов, интеграции и OpenAPI-контракты.</p>
-        </article>
-        <article class="skill-card">
-          <span>DATA & GIS</span>
-          <h3>PostgreSQL · PostGIS · pandas</h3>
-          <p data-ru="Модели данных, SQL, импорт CSV/XLSX, валидация, геокодирование и пространственные запросы." data-en="Data models, SQL, CSV/XLSX imports, validation, geocoding and spatial queries.">Модели данных, SQL, импорт CSV/XLSX, валидация, геокодирование и пространственные запросы.</p>
-        </article>
-        <article class="skill-card skill-card-acid">
-          <span>FRONTEND</span>
-          <h3>React · TypeScript · Next.js</h3>
-          <p data-ru="Таблицы, карты, формы, фильтры, дашборды и адаптивные рабочие интерфейсы." data-en="Tables, maps, forms, filters, dashboards and responsive operational interfaces.">Таблицы, карты, формы, фильтры, дашборды и адаптивные рабочие интерфейсы.</p>
-        </article>
-        <article class="skill-card">
-          <span>AI & ML</span>
-          <h3>scikit-learn · RAG · Agents</h3>
-          <p data-ru="ML-скоринг, поиск по источникам, tool calling, агентные цепочки и структурированный вывод." data-en="ML scoring, evidence retrieval, tool calling, agent workflows and structured output.">ML-скоринг, поиск по источникам, tool calling, агентные цепочки и структурированный вывод.</p>
-        </article>
-        <article class="skill-card skill-card-red">
-          <span>DELIVERY</span>
-          <h3>Docker · Linux · GitHub Actions</h3>
-          <p data-ru="Сборка, конфигурация, деплой, логи, health checks, тесты и воспроизводимый запуск." data-en="Builds, configuration, deployment, logs, health checks, tests and reproducible startup.">Сборка, конфигурация, деплой, логи, health checks, тесты и воспроизводимый запуск.</p>
-        </article>
-        <article class="skill-card">
-          <span>PRODUCT & ENTERPRISE</span>
-          <h3 data-ru="Требования · метрики · C# · 1С" data-en="Requirements · metrics · C# · 1C">Требования · метрики · C# · 1С</h3>
-          <p data-ru="Интервью, декомпозиция, прототип, критерии приёмки, документация и поддержка прикладных систем." data-en="Interviews, decomposition, prototyping, acceptance criteria, documentation and applied-system support.">Интервью, декомпозиция, прототип, критерии приёмки, документация и поддержка прикладных систем.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="section shell" id="achievements">
-      <header class="section-heading reveal">
-        <span class="section-index">ACHIEVEMENTS</span>
-        <div>
-          <h2 data-ru="Достижения" data-en="Achievements">Достижения</h2>
-        </div>
-      </header>
-
-      <div class="awards-grid">
-        <article class="award award-major reveal">
-          <span data-ru="ПОБЕДИТЕЛЬ · ПРИЗЁР · АМБАССАДОР" data-en="WINNER · PRIZE WINNER · AMBASSADOR">ПОБЕДИТЕЛЬ · ПРИЗЁР · АМБАССАДОР</span>
-          <h3 data-ru="«Я — профессионал»" data-en="I Am a Professional">«Я — профессионал»</h3>
-          <div class="award-list">
-            <div><strong data-ru="Победитель" data-en="Winner">Победитель</strong><span data-ru="Управление цифровым продуктом и инноватика" data-en="Digital Product Management and Innovation">Управление цифровым продуктом и инноватика</span></div>
-            <div><strong data-ru="Призёр" data-en="Prize winner">Призёр</strong><span data-ru="Экономическая и корпоративная безопасность" data-en="Economic and Corporate Security">Экономическая и корпоративная безопасность</span></div>
-            <div><strong data-ru="Призёр" data-en="Prize winner">Призёр</strong><span data-ru="Продуктовый менеджмент в цифровом бизнесе" data-en="Product Management in Digital Business">Продуктовый менеджмент в цифровом бизнесе</span></div>
-            <div><strong data-ru="Лидер сообщества" data-en="Community leader">Лидер сообщества</strong></div>
-          </div>
-        </article>
-        <article class="award award-red reveal">
-          <span data-ru="2025 / КЕЙС-ЧЕМПИОНАТ" data-en="2025 / CASE CHAMPIONSHIP">2025 / КЕЙС-ЧЕМПИОНАТ</span>
-          <h3 data-ru="«Дни финтеха» × Альфа-Банк" data-en="Fintech Days × Alfa-Bank">«Дни финтеха» × Альфа-Банк</h3>
-          <p data-ru="Победитель" data-en="Winner">Победитель</p>
-        </article>
-        <article class="award reveal">
-          <span>2026 / I DEGREE</span>
-          <h3 data-ru="«Высшая лига»" data-en="Higher League">«Высшая лига»</h3>
-          <p data-ru="Диплом I степени · медиаменеджмент" data-en="First-degree diploma · Media Management">Диплом I степени · медиаменеджмент</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="section shell" id="contact">
-      <div class="contact-poster reveal">
-        <div class="contact-meta"><span>CONTACT</span><span>MOSCOW · UTC+3</span></div>
-        <h2 data-ru="Давайте на связи" data-en="Let’s connect">Давайте на связи</h2>
-        <p data-ru="По работе и проектам проще всего написать в Telegram или на почту." data-en="For work and projects, Telegram or email is the easiest way to reach me.">По работе и проектам проще всего написать в Telegram или на почту.</p>
-        <div class="contact-actions">
-          <a class="button contact-primary" href="https://t.me/ryzenovod" target="_blank" rel="noreferrer">Telegram · @ryzenovod ↗</a>
-          <a class="button" href="mailto:belousov-carp@mail.ru">belousov-carp@mail.ru</a>
-          <a class="button" href="https://github.com/ryzenovod" target="_blank" rel="noreferrer">GitHub · ryzenovod ↗</a>
-          <a class="button" href="https://vk.com/ryzenovod" target="_blank" rel="noreferrer">VK ↗</a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <dialog class="project-dialog" id="project-dialog" aria-labelledby="project-dialog-title">
-    <div class="project-dialog-toolbar">
-      <span id="project-dialog-title">Project preview</span>
-      <button type="button" data-dialog-close data-ru="Закрыть ×" data-en="Close ×">Закрыть ×</button>
     </div>
-    <img id="project-dialog-image" alt="">
   </dialog>
-
-  <footer class="shell site-footer">
-    <span>© <span id="year">2026</span> @ryzenovod</span>
-    <a href="#top" data-ru="Наверх ↑" data-en="Back to top ↑">Наверх ↑</a>
-  </footer>
+  <dialog id="demo" aria-label="Медгеоаналитика">
+    <form method="dialog"><button class="close" aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button></form>
+    <div class="demo-body">
+      <div class="demo-head"><h2>Медгеоаналитика</h2>
+        <div class="views" role="group" aria-label="Разделы демонстрации">
+          <button aria-pressed="true" aria-controls="map-area">Карта</button>
+          <button aria-pressed="false" aria-controls="about-map">О проекте</button>
+        </div>
+      </div>
+      <iframe id="map-area" title="Демо поиска в радиусе во Владивостоке" data-src="geo.html"></iframe>
+      <div id="about-map" class="demo-copy" hidden>
+        <div class="byline">Приморский край <span>С декабря 2025 года</span></div>
+        <h3>От реестра до заключения</h3>
+        <p>Для Приморского детского краевого клинического фтизиопульмонологического центра разрабатываю систему медгеоаналитики с функциями поддержки принятия врачебных решений.</p>
+        <p>При загрузке таблиц система отмечает неоднозначные адреса для ручной проверки. Врач может сравнить показатели заболеваемости туберкулёзом по территориям и перейти от сводки к конкретному случаю.</p>
+        <p>У одного случая может быть несколько адресов. На карте видны все точки, а в статистике случай учитывается один раз. Врач сверяет зарегистрированные связи с первичными записями и выгружает черновик заключения в Word.</p>
+        <details><summary>Технологии</summary>
+          <dl class="skills">
+            <dt>Сервер</dt><dd>Python, FastAPI, SQLAlchemy</dd>
+            <dt>Геоданные</dt><dd>PostgreSQL, PostGIS</dd>
+            <dt>Геокодирование</dt><dd>Поддержка локального источника NextGIS</dd>
+            <dt>Интерфейс</dt><dd>TypeScript, React, Leaflet</dd>
+          </dl>
+        </details>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="bio" aria-labelledby="bio-title">
+    <form method="dialog"><button class="close" aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button></form>
+    <h2 id="bio-title">Образование</h2>
+    <ol>
+      <li><span>Магистратура</span><h3>НИУ «Высшая школа экономики»</h3><p>Управление и экономика здравоохранения</p></li>
+      <li><span>Бакалавриат, 2022–2026</span><h3>Дальневосточный федеральный университет</h3><p>Прикладная информатика в управлении</p></li>
+      <li><span>Иностранный язык</span><h3>Английский, C1</h3><p>Тест на знание английского языка EF SET</p></li>
+    </ol>
+  </dialog>
 </body>
 </html>

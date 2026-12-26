@@ -5,9 +5,12 @@
   "scripts": {
     "serve": "python3 -m http.server 4173 --bind 127.0.0.1",
     "test": "playwright test",
-    "test:layout": "playwright test"
+    "test:layout": "playwright test",
+    "build": "esbuild tube.js --bundle --format=iife --global-name=Specimen --minify --outfile=assets/specimen.js"
   },
   "devDependencies": {
-    "@playwright/test": "^1.62.1"
+    "@playwright/test": "^1.62.1",
+    "esbuild": "0.25.12",
+    "three": "0.180.0"
   }
 }

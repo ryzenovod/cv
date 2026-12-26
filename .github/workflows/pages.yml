@@ -33,10 +33,8 @@ jobs:
       - name: Install Playwright browsers
         run: npx playwright install --with-deps chromium webkit
 
-      - name: Start static server
-        run: |
-          python3 -m http.server 4173 --bind 127.0.0.1 > /tmp/portfolio-server.log 2>&1 &
-          echo $! > /tmp/portfolio-server.pid
+      - name: Build 3D viewer
+        run: npm run build
 
       - name: Run responsive layout checks
         run: npm run test:layout
@@ -77,7 +75,7 @@ jobs:
           git worktree add /tmp/gh-pages origin/gh-pages
 
           site_stage="$(mktemp -d)"
-          cp index.html app.css app.js og.png "$site_stage/"
+          cp index.html fonts.css app.css app.js geo.html geo.css geo.js og.png "$site_stage/"
           cp -R assets "$site_stage/"
           touch "$site_stage/.nojekyll"
 
@@ -95,7 +93,7 @@ jobs:
           version = os.environ['GITHUB_SHA'][:12]
 
           html = re.sub(r'href="app\.css(?:\?v=[^"]*)?"', f'href="app.css?v={version}"', html)
-          html = re.sub(r'src="app\.js(?:\?v=[^"]*)?"', f'src="app.js?v={version}"', html)
+          html = html.replace('src="app.js"', f'src="app.js?v={version}"')
           page.write_text(html, encoding='utf-8')
           PY
 
