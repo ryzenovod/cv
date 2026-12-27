@@ -37,17 +37,6 @@
     </div>
     <div class="night"></div>
   </div>
-  <nav class="atlas" aria-label="Станции маршрута">
-    <div class="district">
-      <img class="city" src="assets/atlas.webp" alt="">
-      <svg class="line" viewBox="0 0 1672 941" preserveAspectRatio="none" fill="none" aria-hidden="true">
- <path class="spark" d="M-15 844 Q125 722 275 659 T580 559 C786 475 818 487 807 385 S948 265 1082 245 Q1201 237 1182 181 T1475 75 Q1698 52 1571 12" stroke="white" stroke-width="5" stroke-dasharray="34 1870" />
-</svg>
-      <a class="pin lab" href="#lis"><i></i><span>Лабораторные системы</span></a>
-      <a class="pin map" href="#geo"><i></i><span>Медгеоаналитика</span></a>
-      <a class="pin uni" href="#study"><i></i><span>Образование</span></a>
-    </div>
-  </nav>
   <main>
     <section id="home" aria-label="Знакомство">
       <div class="scene">
@@ -58,39 +47,52 @@
         </div>
       </div>
     </section>
-    <section id="lis" aria-labelledby="lis-title">
-      <div class="scene">
-        <div class="story">
-          <div class="byline">InnovaSystem <span>Специалист по внедрению</span></div>
-          <h2 id="lis-title">От прибора <br>до врача</h2>
-          <p>Внедряю лабораторную информационную систему (ЛИС). Настраиваю передачу назначений из клиники на анализаторы и возврат результатов в карту пациента.</p>
-          <button class="action" data-open="cases">Примеры работ <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+    <div class="route">
+      <nav class="atlas" aria-label="Станции маршрута">
+        <div class="district">
+          <img class="city" src="assets/atlas.webp" alt="">
+          <svg class="line" viewBox="0 0 1672 941" preserveAspectRatio="none" fill="none" aria-hidden="true">
+     <path class="spark" d="M-15 844 Q125 722 275 659 T580 559 C786 475 818 487 807 385 S948 265 1082 245 Q1201 237 1182 181 T1475 75 Q1698 52 1571 12" stroke="white" stroke-width="5" stroke-dasharray="34 1870" />
+    </svg>
+          <a class="pin lab" href="#lis"><i></i><span>Лабораторные системы</span></a>
+          <a class="pin map" href="#geo"><i></i><span>Медгеоаналитика</span></a>
+          <a class="pin uni" href="#study"><i></i><span>Образование</span></a>
         </div>
-        <div class="steps"><a class="circle" href="#home" aria-label="Назад"><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a class="circle" href="#geo" aria-label="Дальше"><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
-      </div>
-    </section>
-    <section id="geo" aria-labelledby="geo-title">
-      <div class="scene">
-        <div class="story">
-          <div class="byline">Медгеоаналитика <span>Приморский край</span></div>
-          <h2 id="geo-title">Поддержка <br>врачебных <br>решений</h2>
-          <p>Разрабатываю систему для фтизиатров Приморья. Из сводки по району врач переходит к истории конкретного случая, проверяет связи и готовит заключение.</p>
-          <button class="action" data-open="demo">Открыть демо <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+      </nav>
+      <section id="lis" aria-labelledby="lis-title">
+        <div class="scene">
+          <div class="story">
+            <div class="byline">InnovaSystem <span>Специалист по внедрению</span></div>
+            <h2 id="lis-title">От прибора <br>до врача</h2>
+            <p>Внедряю лабораторную информационную систему (ЛИС). Настраиваю передачу назначений из клиники на анализаторы и возврат результатов в карту пациента.</p>
+            <button class="action" data-open="cases">Примеры работ <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+          </div>
+          <div class="steps"><a class="circle" href="#home" aria-label="Назад"><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a class="circle" href="#geo" aria-label="Дальше"><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
         </div>
-        <div class="steps"><a class="circle" href="#lis" aria-label="Назад"><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a class="circle" href="#study" aria-label="Дальше"><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
-      </div>
-    </section>
-    <section id="study" aria-labelledby="study-title">
-      <div class="scene">
-        <div class="story">
-          <div class="byline">Магистратура <span>Москва</span></div>
-          <h2 id="study-title">Высшая школа <br>экономики</h2>
-          <p>На программе «Управление и экономика здравоохранения» изучаю, как устроена работа клиник и как финансируется медицинская помощь.</p>
-          <button class="action" data-open="bio">Вузы и квалификации <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+      </section>
+      <section id="geo" aria-labelledby="geo-title">
+        <div class="scene">
+          <div class="story">
+            <div class="byline">Медгеоаналитика <span>Приморский край</span></div>
+            <h2 id="geo-title">Поддержка <br>врачебных <br>решений</h2>
+            <p>Разрабатываю систему для фтизиатров Приморья. Из сводки по району врач переходит к истории конкретного случая, проверяет связи и готовит заключение.</p>
+            <button class="action" data-open="demo">Открыть демо <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+          </div>
+          <div class="steps"><a class="circle" href="#lis" aria-label="Назад"><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a class="circle" href="#study" aria-label="Дальше"><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
         </div>
-        <div class="steps"><a class="circle" href="#geo" aria-label="Назад"><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a class="circle" href="#contact" aria-label="Дальше"><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
-      </div>
-    </section>
+      </section>
+      <section id="study" aria-labelledby="study-title">
+        <div class="scene">
+          <div class="story">
+            <div class="byline">Магистратура <span>Москва</span></div>
+            <h2 id="study-title">Высшая школа <br>экономики</h2>
+            <p>На программе «Управление и экономика здравоохранения» изучаю, как устроена работа клиник и как финансируется медицинская помощь.</p>
+            <button class="action" data-open="bio">Вузы и квалификации <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+          </div>
+          <div class="steps"><a class="circle" href="#geo" aria-label="Назад"><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a class="circle" href="#contact" aria-label="Дальше"><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+        </div>
+      </section>
+    </div>
     <section id="contact" aria-labelledby="contact-title">
       <div class="scene">
         <div class="reach">

@@ -337,7 +337,8 @@ iframe{flex:1 0 480px;display:block;width:100%;border:1px solid var(--hair);bord
 }
 @media(prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
- *{transition:none!important;animation:none!important}
+ *{transition:none!important}
+ *:not(.scroll-train){animation:none!important}
 }
 @media(scripting:none){
  .scenery{position:absolute;height:100svh}
@@ -384,4 +385,70 @@ iframe{flex:1 0 480px;display:block;width:100%;border:1px solid var(--hair);bord
 
  .reach p{font-size:15px}
  .demo-body iframe{flex-basis:440px}
+}
+
+/* Touch scrolling stays on the browser's scrolling thread. The three
+   articles share one sticky route map and remain in normal reading order. */
+@media (max-aspect-ratio:1/1), (pointer:coarse) {
+ :root{--flow:1;--map-height:clamp(246px,44svh,490px)}
+ html{scroll-snap-type:none}
+ header{background:linear-gradient(to bottom,var(--night) 0%,#080909f5 79%,transparent)}
+ .scenery{position:absolute;height:100svh}
+ .scenery .night{display:none}
+ section,section:has(.scene){scroll-snap-align:none;scroll-snap-stop:normal}
+ .scene,section:not(:first-child) .scene{
+   position:relative;inset:auto;height:auto;min-height:0;visibility:visible;opacity:1
+ }
+ #home .scene{height:100%;min-height:inherit}
+ .route{background:var(--deep)}
+ .atlas{position:sticky;inset:0 auto auto;z-index:3;min-height:0;height:var(--map-height);visibility:visible;opacity:1;background:var(--deep)}
+ .atlas .spark{animation:none;display:none}
+ .district{top:calc(var(--head) + 10px);height:calc(100% - var(--head) - 10px)}
+ .route section{scroll-margin-top:var(--map-height);min-height:calc(100svh - var(--map-height));height:auto}
+ .route section .scene{padding:clamp(16px,2.4svh,32px) var(--edge) clamp(36px,6svh,72px)}
+ .route .story{position:static;width:auto;transform:none;margin-inline:auto}
+ .route .steps{display:none}
+ #contact{height:auto;min-height:100lvh;background:linear-gradient(var(--deep),transparent 16%),var(--street),url(assets/hero-moscow.webp) 60% center/cover no-repeat}
+ #contact .scene{min-height:inherit}
+ #contact .back{bottom:max(36px,8svh)}
+}
+@media (max-aspect-ratio:1/1) {
+ .route section:not(:last-child){min-height:0}
+ .route section:not(:last-child) .scene{padding-bottom:clamp(36px,5svh,56px)}
+ .route section+section .scene{padding-top:clamp(26px,4svh,44px)}
+ .route section+section .scene:before{content:'';position:absolute;inset:0 var(--edge) auto;height:1px;background:var(--hair)}
+}
+@media (max-aspect-ratio:1/1) and (max-height:820px) {
+ .uni{top:21%}
+ .uni span{bottom:calc(50% - 1.1em);transform:translateX(-118%)}
+ .map{top:44%}
+ .map span{bottom:26%;transform:translateX(-105%)}
+ .lab{left:18%;top:69%}
+ .lab span{bottom:calc(50% - 1.2em);left:calc(50% + 24px);transform:none}
+}
+@media (pointer:coarse) and (orientation:landscape) {
+ :root{--map-height:0px}
+ .route{display:grid;grid-template-columns:52% 48%;align-items:start}
+ .atlas{grid-row:1/4;grid-column:1;height:100svh}
+ .district{width:178%;left:-12%;top:0;height:100%}
+ .route section{grid-column:2}
+ .route section .scene{padding:calc(var(--head) + 38px) var(--edge) 32px 0}
+ .uni{left:52%;top:46%}
+ .map{left:41%;top:60%}
+ .lab{left:21%;top:79%}
+ .pin span{left:0;bottom:calc(50% - 1.2em);transform:translateX(-100%)}
+ .lab span{left:100%;transform:none}
+}
+@media (prefers-reduced-motion:no-preference) and (max-aspect-ratio:1/1),
+       (prefers-reduced-motion:no-preference) and (pointer:coarse) {
+ html{scroll-behavior:smooth}
+}
+@supports (animation-timeline:scroll(root)) {
+ @keyframes native-train{
+   from{transform:translate3d(calc(var(--nose) - 100%),0,0)}
+   to{transform:translate3d(0,0,0)}
+ }
+ @media (max-aspect-ratio:1/1), (pointer:coarse) {
+  .scroll-train{animation:native-train linear both;animation-timeline:scroll(root)}
+ }
 }

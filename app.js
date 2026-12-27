@@ -5,6 +5,7 @@ const all = selector => Array.from(document.querySelectorAll(selector));
 const pages = all('main section');
 const pins = all('.pin');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const nativeTrain=CSS.supports('animation-timeline:scroll(root)');
 const rail = $('#scroll-progress');
 const train = $('.scroll-train');
 const panorama = $('.panorama');
@@ -13,7 +14,7 @@ const district = $('.district');
 const night = $('.night');
 const menu = $('.menu');
 const scenes = all('.scene');
-let frame, active = -1;
+let frame, active = -1, flow;
 let stops = [], model, travel, maxScroll, pinned;
 const clamp = x => Math.max(0, Math.min(1, x));
 const smooth = x => clamp(x) ** 2 * (3 - 2 * clamp(x));
@@ -54,12 +55,12 @@ function markStation(index) {
   document.body.dataset.page=id;
   const inMap=index>=1 && index<=3;
   document.body.classList.toggle('on-map',inMap);
-  atlas.inert=!inMap;
+  atlas.inert=!flow && !inMap;
   for (const a of all('header a, .pin')) {
     if (a.hash==='#'+id) a.setAttribute('aria-current','location');
     else a.removeAttribute('aria-current');
   }
-  for(const [i,page] of pages.entries()) page.inert = i!==index;
+  for(const [i,page] of pages.entries()) page.inert = !flow && i!==index;
 }
 
 function layer(node,opacity){
@@ -79,6 +80,10 @@ function render(){
   const p=k+clamp((y-stops[k])/(stops[k+1]-stops[k]));
   const index=Math.round(p);
   markStation(index);
+  if(flow){
+    if(!nativeTrain)driveTrain(y);
+    return;
+  }
   const enter=smooth(p);
   const leave=smooth(p-3);
   const moving=!reduced.matches;
@@ -93,8 +98,7 @@ function render(){
   const zoom = moving ? (1-enter)*.35 + leave*.16 + Math.abs(drift)*.021 : 0;
   district.style.transform='translate3d('+(-drift*1.1)+'%,'+((enter-1)*12+drift*1.6)+'%,0) scale('+(1+zoom)+')';
   // The head moves from the left edge to the right, with an unbroken train behind it.
-  const progress=clamp(y/maxScroll);
-  train.style.transform='translate3d('+((progress-1)*travel).toFixed(2)+'px,0,0)';
+  driveTrain(y);
   // Fixed scenes avoid counter-scrolling the foreground against Safari's native scrolling.
   for(const [i,scene] of scenes.entries()){
     const d=p-i;
@@ -109,18 +113,31 @@ function render(){
   }
 }
 
+function driveTrain(y){
+  train.style.transform='translate3d('+((clamp(y/maxScroll)-1)*travel).toFixed(2)+'px,0,0)';
+}
+
 function requestDraw() {
   if (!frame) frame=requestAnimationFrame(draw);
 }
 
 function measure(){
   endJourney();
-  stops=pages.map(node=>node.offsetTop);
+  const normal=getComputedStyle(document.documentElement).getPropertyValue('--flow').trim()==='1';
+  if(flow!==normal){
+    flow=normal;
+    active=-1;
+    for(const node of [...scenes,atlas,panorama,night,district,train]){
+      node.removeAttribute('style');
+    }
+  }
+  const scrollY=window.scrollY;
+  stops=pages.map(node=>node.getBoundingClientRect().top+scrollY-(parseFloat(getComputedStyle(node).scrollMarginTop)||0));
   maxScroll=Math.max(1,document.documentElement.scrollHeight-innerHeight);
   const nose=parseFloat(getComputedStyle(rail).getPropertyValue('--nose'));
   travel=rail.clientWidth-nose;
   pinned=getComputedStyle(scenes[0]).position==='fixed';
-  if(pinned)stops[stops.length-1]=maxScroll;
+  if(pinned || flow)stops[stops.length-1]=maxScroll;
   draw();
 }
 window.addEventListener('scroll',requestDraw,{passive:true});
@@ -132,7 +149,7 @@ measure();
 // Let normal anchors update the URL and the scroll offset. For deliberate
 // station changes, paint each animation frame independently of scroll events.
 function follow(index){
-  if(index<0 || reduced.matches || !pinned)return;
+  if(flow || index<0 || reduced.matches || !pinned)return;
   const distance=Math.abs(stops[index]-position.y)/stops[1];
   if(distance<.01)return;
   endJourney();
@@ -203,7 +220,7 @@ topics.forEach(btn=>btn.onclick=()=>{
   setLocation('lis/'+btn.getAttribute('aria-controls'));
 });
 
-let returnFocus;
+let returnFocus,openScroll;
 for (const opener of all('[data-open]')){
   const dialog=document.getElementById(opener.dataset.open);
   opener.onclick=()=>{
@@ -211,7 +228,8 @@ for (const opener of all('[data-open]')){
     endJourney();
     // Finish any ongoing snap before opening a full-screen detail.
     const station=opener.closest('section');
-    window.scrollTo({top:station.offsetTop,behavior:'instant'});
+    openScroll=flow?window.scrollY:stops[pages.indexOf(station)];
+    if(!flow)window.scrollTo({top:openScroll,behavior:'instant'});
     returnFocus=opener;
     const tabs=dialog.id==='cases'?topics:dialog.id==='demo'?views:[];
     const tab=tabs.find(el=>location.hash==='#'+station.id+'/'+el.getAttribute('aria-controls'))||tabs[0];
@@ -236,7 +254,7 @@ for (const opener of all('[data-open]')){
     }
     if(dialog.id==='demo') selectView(views[0]);
     const station=opener.closest('section');
-    window.scrollTo({top:station.offsetTop,behavior:'instant'});
+    window.scrollTo({top:flow?openScroll:stops[pages.indexOf(station)],behavior:'instant'});
     if(location.hash.startsWith('#'+station.id+'/'))setLocation(station.id);
     returnFocus?.focus({preventScroll:true});
   });
@@ -247,7 +265,7 @@ function openExample(){
   const tabs=id==='lis'?topics:id==='geo'?views:[];
   if(!tabs.some(el=>el.getAttribute('aria-controls')===example))return;
   const station=document.getElementById(id);
-  window.scrollTo({top:station.offsetTop,behavior:'instant'});
+  station.scrollIntoView({behavior:'instant'});
   draw();
   station.querySelector('[data-open]').click();
 }

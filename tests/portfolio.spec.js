@@ -211,25 +211,29 @@ test.describe('Портфолио @webkit-responsive', () => {
 
 test.describe('Движение @webkit-responsive', () => {
   test.use({ contextOptions: { reducedMotion: 'no-preference' } });
-  test('На iPhone текст не уезжает вместе с прокруткой',async({page})=>{
+  test('На мобильном экране текст следует за пальцем без привязки и перерисовки сцен', async ({page})=>{
     await page.setViewportSize({width:430,height:739});
     await page.goto(portfolio);
     await page.evaluate(async()=>{
       await document.fonts.ready;
-      document.documentElement.style.scrollSnapType='none';
       document.querySelectorAll('.scroll-train-cab').forEach(el=>el.getAnimations().forEach(a=>a.finish()));
     });
+    await expect(page.locator('html')).toHaveCSS('scroll-snap-type','none');
+    await expect(page.locator('.atlas')).toHaveCSS('position','sticky');
+    const start=await page.locator('#lis .story').evaluate(el=>el.getBoundingClientRect().top+scrollY);
     let last=0;
-    for(const fraction of [0,.12,.28,.46,.66,.85,1,1.25,1.55,1.8,2,2.4,2.9,3.2,3.7,4]){
+    for(const fraction of [0,.08,.17,.29,.44,.49,.53,.60,.71,.83,.96,1]){
       const info=await page.evaluate(async f=>{
-        scrollTo({top:innerHeight*f,behavior:'instant'});
+        const target=Math.round((document.documentElement.scrollHeight-innerHeight)*f);
+        scrollTo({top:target,behavior:'instant'});
         await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
-        const current=document.querySelector('section:not([inert]) .scene');
-        return {top:current.getBoundingClientRect().top,position:getComputedStyle(current).position,
-                train:document.querySelector('.scroll-train-cab').getBoundingClientRect().right};
+        const unchanged=[...document.querySelectorAll('.scene,.district,.panorama,.atlas')].every(el=>!el.style.transform&&!el.style.opacity);
+        return {offset:scrollY-target,top:document.querySelector('#lis .story').getBoundingClientRect().top+scrollY,
+          unchanged,train:document.querySelector('.scroll-train-cab').getBoundingClientRect().right};
       },fraction);
-      expect(info.position).toBe('fixed');
-      expect(Math.abs(info.top)).toBeLessThan(42);
+      expect(Math.abs(info.offset)).toBeLessThan(1.1);
+      expect(Math.abs(info.top-start)).toBeLessThan(1);
+      expect(info.unchanged).toBeTruthy();
       expect(info.train).toBeGreaterThan(last);
       last=info.train;
     }
