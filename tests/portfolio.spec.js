@@ -211,6 +211,27 @@ test.describe('Портфолио @webkit-responsive', () => {
 
 test.describe('Движение @webkit-responsive', () => {
   test.use({ contextOptions: { reducedMotion: 'no-preference' } });
+  test('Первый переход использует мобильные снимки и сохраняет положение подписей по горизонтали', async ({page})=>{
+    await page.setViewportSize({width:430,height:739});
+    await page.goto(portfolio);
+    await page.evaluate(()=>document.fonts.ready);
+    const pictures=await page.locator('.sky img,.city').evaluateAll(async images=>{
+      await Promise.all(images.map(image=>image.decode()));
+      return images.map(image=>image.currentSrc.split('/').pop());
+    });
+    expect(pictures).toEqual(['panorama-mobile.webp','atlas-mobile.webp']);
+    await expect(page.locator('.sky')).toHaveCSS('animation-name','none');
+    const offsets=()=>page.locator('.pin span').evaluateAll(labels=>labels.map(label=>{
+      const dot=label.parentElement.getBoundingClientRect();
+      return Math.round(label.getBoundingClientRect().left-dot.left);
+    }));
+    await page.locator('#lis').evaluate(section=>section.scrollIntoView({behavior:'instant'}));
+    await atSection(page,'lis');
+    const initial=await offsets();
+    await page.setViewportSize({width:430,height:854});
+    expect(await offsets()).toEqual(initial);
+  });
+
   test('На мобильном экране текст следует за пальцем без привязки и перерисовки сцен', async ({page})=>{
     await page.setViewportSize({width:430,height:739});
     await page.goto(portfolio);

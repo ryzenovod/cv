@@ -10,7 +10,9 @@
   <meta property="og:description" content="Поддержка лабораторий, интеграция с клиниками и медицинская геоаналитика.">
   <meta property="og:image" content="https://ryzenovod.github.io/cv/og.png">
   <link rel="icon" href="assets/eb.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/panorama.webp" as="image">
+  <link rel="preload" href="assets/panorama.webp" as="image" media="(orientation:landscape)">
+  <link rel="preload" href="assets/panorama-mobile.webp" as="image" media="(orientation:portrait)">
+  <link rel="preload" href="assets/atlas-mobile.webp" as="image" media="(orientation:portrait)">
   <link rel="stylesheet" href="fonts.css">
   <link rel="stylesheet" href="app.css">
   <script defer src="assets/gsap.min.js"></script>
@@ -31,7 +33,10 @@
   <div class="scenery" aria-hidden="true">
     <div class="panorama">
       <div class="sky">
-        <img src="assets/panorama.webp" alt="" fetchpriority="high">
+        <picture>
+          <source media="(orientation:portrait)" srcset="assets/panorama-mobile.webp">
+          <img src="assets/panorama.webp" alt="" fetchpriority="high" decoding="async">
+        </picture>
         <div class="river"><i></i></div>
       </div>
     </div>
@@ -50,7 +55,10 @@
     <div class="route">
       <nav class="atlas" aria-label="Станции маршрута">
         <div class="district">
-          <img class="city" src="assets/atlas.webp" alt="">
+          <picture>
+            <source media="(orientation:portrait)" srcset="assets/atlas-mobile.webp">
+            <img class="city" src="assets/atlas.webp" alt="" decoding="async">
+          </picture>
           <svg class="line" viewBox="0 0 1672 941" preserveAspectRatio="none" fill="none" aria-hidden="true">
      <path class="spark" d="M-15 844 Q125 722 275 659 T580 559 C786 475 818 487 807 385 S948 265 1082 245 Q1201 237 1182 181 T1475 75 Q1698 52 1571 12" stroke="white" stroke-width="5" stroke-dasharray="34 1870" />
     </svg>
