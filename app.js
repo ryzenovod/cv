@@ -55,12 +55,12 @@ function markStation(index) {
   document.body.dataset.page=id;
   const inMap=index>=1 && index<=3;
   document.body.classList.toggle('on-map',inMap);
-  atlas.inert=!flow && !inMap;
+  if(!flow)atlas.inert=!inMap;
   for (const a of all('header a, .pin')) {
     if (a.hash==='#'+id) a.setAttribute('aria-current','location');
     else a.removeAttribute('aria-current');
   }
-  for(const [i,page] of pages.entries()) page.inert = !flow && i!==index;
+  if(!flow)pages.forEach((page,i)=>{page.inert=i!==index});
 }
 
 function layer(node,opacity){
@@ -127,6 +127,7 @@ function measure(){
   if(flow!==normal){
     flow=normal;
     active=-1;
+    if(flow){atlas.inert=false;pages.forEach(page=>{page.inert=false})}
     for(const node of [...scenes,atlas,panorama,night,district,train]){
       node.removeAttribute('style');
     }
@@ -146,6 +147,18 @@ window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setT
 window.addEventListener('pageshow',measure);
 document.fonts.ready.then(measure);
 measure();
+
+// Decode the smaller photographs ahead of their first display without blocking navigation.
+if(flow){
+  const pictures=[$('.sky img'),$('.city')];
+  if(matchMedia('(max-aspect-ratio:4/5)').matches){
+    const street=new Image();
+    street.fetchPriority='low';
+    street.src='assets/contact-mobile.webp';
+    pictures.push(street);
+  }
+  for(const picture of pictures)picture.decode?.().catch(()=>{});
+}
 // Let normal anchors update the URL and the scroll offset. For deliberate
 // station changes, paint each animation frame independently of scroll events.
 function follow(index){

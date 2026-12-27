@@ -5,7 +5,7 @@
  --red:#ff3926; --signal:#bf2418; --lime:#caff5d; --edge:4.7vw; --fog:#f5fff651;
  --hair:#faffff30; --pressed:#f8f6f020; --glass:#071310ed; --ring:#beff4540;
  --heading:Unbounded, sans-serif; --sans:Manrope,system-ui,sans-serif;
- --head:clamp(66px,9svh,110px); --accent:var(--red);
+ --head:clamp(66px,9svh,110px);
  --shade:linear-gradient(transparent 8%,#050506a1 38%,#040404d9 100%);
  --veil:linear-gradient(to top,#010202f7, #010202b8 12%,#01020222 23%,transparent 40%);
  --map-veil:linear-gradient(90deg,transparent 28%,#01130e0d 48%,#010d0ce5 71%,#020c0af7 97%),linear-gradient(0deg,#020b0be6,transparent 24%,transparent 72%,#010809ed);
@@ -34,16 +34,16 @@ svg{display:block;flex:none}
 header{height:var(--head);position:fixed;left:0;right:0;top:28px;padding:0 var(--edge);display:flex;align-items:center;gap:4.2vw;z-index:8;font-size:clamp(14px,1.08vw,20px);font-weight:700}
 header a{min-height:44px}
 .brand{font:800 clamp(26px,2.25vw,48px) var(--heading);letter-spacing:-.09em;gap:0;transform:skew(-8deg)}
-.brand span{color:var(--accent);transition:color .35s}
+.brand span{color:var(--red);transition:color .35s}
 #links{display:flex;align-items:center;gap:3vw;margin-left:auto}
 #links a{position:relative}
 #links a[aria-current]{color:var(--lime)}
 .contacts{border:1px solid var(--fog);border-radius:64px;height:3.3em;padding:0 1.25em}
 .contacts .arrow{transform:rotate(-45deg);width:1.3em}
 .menu{display:none}
-body.on-map{--accent:var(--lime)}
+body.on-map .brand span{color:var(--lime)}
 /* The map and the distant skyline stay in one frame. */
-.scenery,.atlas,.panorama,.sky,.sky>img,.night,.district,.city,.line,.district:after,.panorama:after{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.scenery,.atlas,.panorama,.sky,.sky img,.night,.district,.city,.line,.district:after,.panorama:after{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .scenery,.atlas{position:fixed;overflow:clip;height:100lvh}
 .scenery{background:var(--night)}
 .night,.atlas{opacity:0;visibility:hidden}
@@ -232,20 +232,19 @@ iframe{flex:1 0 480px;display:block;width:100%;border:1px solid var(--hair);bord
  :root{--edge:6vw;--head:clamp(64px,9svh,94px)}
  section{min-height:690px}
  .scenery,.atlas{height:100svh;min-height:690px}
- .panorama{width:168%;left:-34%;top:17%;height:67%}
- .panorama:after{background:var(--veil)}
- .sky{mask-image:linear-gradient(transparent,black 10%,black 79%,transparent 100%);-webkit-mask-image:linear-gradient(transparent,black 10%,black 79%,transparent 100%)}
+ .panorama{top:17%;height:67%}
+ .panorama:after{background:linear-gradient(to bottom,var(--night),transparent 10%,transparent 79%,var(--night)),var(--veil)}
  .intro{bottom:4.7%;display:block}
  h1{font-size:min(9.2vw,6.2svh);top:25%}
  .intro p{max-width:30em;margin:0 0 2.5svh;line-height:1.35;font-size:clamp(15px,4.6vw,26px)}
  .start{width:100%;justify-content:space-between;border-top:1px solid var(--hair);padding-top:2svh;font-size:clamp(16px,4vw,20px)}
  .start span{width:clamp(44px,6svh,64px)}
- .district{top:8%;height:41%;width:150%;left:-8%}
+ .district{width:100%;left:0}
  .district:after{background:var(--mobile-map)}
  .atlas{background:var(--deep)}
- .lab{left:23%;top:64.6%}
- .map{left:48.2%;top:44%}
- .uni{left:60%;top:27%}
+ .lab{left:26.5%;top:64.6%}
+ .map{left:64.3%;top:44%}
+ .uni{left:82%;top:27%}
  .pin{font-size:clamp(12px,3vw,16px)}
  .pin span{bottom:95%;padding:.46em .76em}
  .map span{transform:translateX(-104%);bottom:calc(50% - 1.15em);left:0}
@@ -285,18 +284,6 @@ iframe{flex:1 0 480px;display:block;width:100%;border:1px solid var(--hair);bord
  .demo-head h2{flex-basis:100%}
  #bio{padding-top:85px;background-image:var(--shade),var(--street),url(assets/panorama.webp)}
  #bio ol{max-width:none;margin-top:3svh}
-}
-@media(max-aspect-ratio:1/1) and (max-height:760px){
- .story{top:46%}
- .story p{margin:1.4svh 0 2svh;font-size:15px}
- .story h2,#study h2,#geo .story h2{font-size:min(8.2vw,5svh)}
- .steps,.back{bottom:6.5%}
- .district{top:5%;height:43%}
- .byline{margin-bottom:1.5svh}
- .intro{bottom:4%}
- .intro p{margin-bottom:1.6svh}
- .start{padding-top:1.4svh}
- .lab span{transform:translateX(-43%)}
 }
 @media(min-aspect-ratio: 1/1) and (max-height:650px){
  :root{--head:60px}
@@ -354,16 +341,6 @@ iframe{flex:1 0 480px;display:block;width:100%;border:1px solid var(--hair);bord
 @media(max-aspect-ratio:1/1){
  .map span{bottom:calc(50% - .28em)}
 }
-@media(max-aspect-ratio:1/1) and (max-height:760px){
- .district{top:12%;height:34%}
- .uni{top:24%}
- .uni span{bottom:calc(50% - 1.1em);transform:translateX(-118%)}
- .map{top:44%}
- .map span{bottom:26%;transform:translateX(-105%)}
- .lab{left:18%;top:69%}
- .lab span{bottom:calc(50% - 1.2em);left:calc(50% + 24px);transform:none}
- .steps,.back{bottom:6.5%}
-}
 @media(min-width:1650px) and (orientation:landscape){
  .intro,header{max-width:1512px;left:0;right:0;margin-inline:auto;padding-inline:0}
 }
@@ -379,10 +356,6 @@ iframe{flex:1 0 480px;display:block;width:100%;border:1px solid var(--hair);bord
  .byline{font-size:11px;margin-bottom:1svh}
  .action{height:44px}
  .steps,.back{bottom:4.6%}
- .district{top:14%;height:32%}
- .uni{top:23%}
- .map{top:45%}
-
  .reach p{font-size:15px}
  .demo-body iframe{flex-basis:440px}
 }
@@ -395,6 +368,10 @@ iframe{flex:1 0 480px;display:block;width:100%;border:1px solid var(--hair);bord
  header{background:linear-gradient(to bottom,var(--night) 0%,#080909f5 79%,transparent)}
  .scenery{position:absolute;height:100svh}
  .scenery .night{display:none}
+ .brand span{transition:none}
+ .sky{animation:none}
+ .atlas{contain:layout paint}
+ .atlas .line{display:none}
  section,section:has(.scene){scroll-snap-align:none;scroll-snap-stop:normal}
  .scene,section:not(:first-child) .scene{
    position:relative;inset:auto;height:auto;min-height:0;visibility:visible;opacity:1
@@ -402,7 +379,7 @@ iframe{flex:1 0 480px;display:block;width:100%;border:1px solid var(--hair);bord
  #home .scene{height:100%;min-height:inherit}
  .route{background:var(--deep)}
  .atlas{position:sticky;inset:0 auto auto;z-index:3;min-height:0;height:var(--map-height);visibility:visible;opacity:1;background:var(--deep)}
- .atlas .spark{animation:none;display:none}
+ .atlas .spark{animation:none}
  .district{top:calc(var(--head) + 10px);height:calc(100% - var(--head) - 10px)}
  .route section{scroll-margin-top:var(--map-height);min-height:calc(100svh - var(--map-height));height:auto}
  .route section .scene{padding:clamp(16px,2.4svh,32px) var(--edge) clamp(36px,6svh,72px)}
@@ -418,12 +395,16 @@ iframe{flex:1 0 480px;display:block;width:100%;border:1px solid var(--hair);bord
  .route section+section .scene{padding-top:clamp(26px,4svh,44px)}
  .route section+section .scene:before{content:'';position:absolute;inset:0 var(--edge) auto;height:1px;background:var(--hair)}
 }
-@media (max-aspect-ratio:1/1) and (max-height:820px) {
+@media (max-aspect-ratio:4/5) {
+ #contact{background-image:linear-gradient(var(--deep),transparent 16%),var(--street),url(assets/contact-mobile.webp)}
+}
+/* A collapsing browser bar shouldn't flip the station labels to the other side. */
+@media (max-aspect-ratio:1/1) and (max-width:540px) {
  .uni{top:21%}
  .uni span{bottom:calc(50% - 1.1em);transform:translateX(-118%)}
  .map{top:44%}
  .map span{bottom:26%;transform:translateX(-105%)}
- .lab{left:18%;top:69%}
+ .lab{left:19%;top:69%}
  .lab span{bottom:calc(50% - 1.2em);left:calc(50% + 24px);transform:none}
 }
 @media (pointer:coarse) and (orientation:landscape) {
